@@ -11,8 +11,8 @@ hardware first, then write synthesizable SystemVerilog, and test it with cocotb 
 Verilator. On the last day you add a peripheral of your own to the SoC, write its
 driver in C and run it on an FPGA.
 
-> **Work in progress.** Exercises 0–7 and book chapters 1–10 are ready. Exercises
-> 8–9 and the SoC chapters are being written.
+> **Work in progress.** Exercises 0–7 and book chapters 1–12 are ready. Exercises
+> 8–9 and chapters 13–14 are being written.
 
 ## Exercises
 

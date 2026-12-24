@@ -18,6 +18,7 @@ Usage: python3 scripts/check_all.py [exercise ...] [--quick] [--no-book] [--book
   --book    check only the book
 """
 
+import os
 import re
 import shutil
 import subprocess
@@ -285,7 +286,10 @@ def check_book():
     mdbook = shutil.which("mdbook") or str(REPO / ".tools" / "bin" / "mdbook")
     if not report(Path(mdbook).exists() or shutil.which("mdbook"), "book: mdbook found"):
         return
-    proc = subprocess.run([mdbook, "build"], cwd=book, capture_output=True, text=True)
+    # mdbook-mermaid may live next to a local mdbook in .tools/bin
+    env = dict(os.environ, PATH=f"{REPO / '.tools' / 'bin'}{os.pathsep}{os.environ['PATH']}")
+    proc = subprocess.run([mdbook, "build"], cwd=book, capture_output=True, text=True,
+                          env=env)
     out = proc.stdout + proc.stderr
     warnings = [line for line in out.splitlines()
                 if "warn" in line.lower() or "error" in line.lower()]
