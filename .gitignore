@@ -20,3 +20,6 @@ build/
 *.bin
 *.map
 *.lst
+
+# local instructions for Claude Code, not published
+CLAUDE.md
