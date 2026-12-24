@@ -1,0 +1,6 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+1: alu.sv=step1/alu.sv
+2: alu.sv=REF
+3: branchcmp.sv=REF
+4: ieu.sv=step4/ieu.sv
+5: ieu.sv=REF

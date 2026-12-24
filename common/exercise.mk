@@ -6,6 +6,7 @@
 #   ifuctrl_SOURCES  = ifuctrl.sv                # bare name: a file in this exercise
 #   ifuctrl_TESTS    = test_ifuctrl              # cocotb test module(s)
 #   ifu_SOURCES      = $(HIPV)/rtl/generic/mux2.sv ifuctrl.sv ifu.sv
+#                                                # ../01-fetch/ifu.sv: own file of an earlier exercise
 #   ifu_TESTS        = test_ifu
 #   ifu_ARGS         = -GWIDTH=4                 # optional extra Verilator arguments
 #   REF_ifuctrl.sv   = $(HIPV)/rtl/core/ifu/ifuctrl.sv   # reference for each own file
@@ -22,6 +23,8 @@
 #   make SOLUTION=1                   run the same tests on the reference
 #   make USE_REF="ifuctrl lsuctrl"    take the listed modules from the reference
 #   make USE_REF=all                  use only reference modules
+#   make USE_REF=earlier              files from earlier exercises (../NN-name/file.sv)
+#                                     from the reference, this exercise's own files as they are
 #   make clean
 #
 # Every combination of SOLUTION, USE_REF and WAVES builds in its own folder under
@@ -65,7 +68,10 @@ endif
 # ---------------------------------------------------------------------------
 is_own   = $(if $(filter /%,$(1)),,yes)
 mod_name = $(basename $(notdir $(1)))
-want_ref = $(or $(filter 1,$(SOLUTION)),$(filter all,$(USE_REF)),$(filter $(call mod_name,$(1)),$(USE_REF)))
+in_other = $(findstring /,$(1))
+want_ref = $(or $(filter 1,$(SOLUTION)),$(filter all,$(USE_REF)),\
+             $(and $(filter earlier,$(USE_REF)),$(call in_other,$(1))),\
+             $(filter $(call mod_name,$(1)),$(USE_REF)))
 ref_of   = $(or $(REF_$(1)),$(error No reference for $(1): set REF_$(1) in the Makefile))
 resolve  = $(if $(call is_own,$(1)),$(if $(call want_ref,$(1)),$(call ref_of,$(1)),$(EX_DIR)/$(1)),$(1))
 

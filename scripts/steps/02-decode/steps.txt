@@ -1,0 +1,6 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+1: extend.sv=REF
+2: idudec.sv=step2/idudec.sv
+3: regfile.sv=step3/regfile.sv
+4: regfile.sv=REF
+C: idudec.sv=REF

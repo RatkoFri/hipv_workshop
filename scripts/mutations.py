@@ -1,7 +1,8 @@
 """Typical mistakes, applied one at a time to the reference by check_all.py.
 
 Each mistake must make at least one test fail. A mistake is
-(name, own file, exact text in the reference, replacement).
+(name, own file, exact text in the reference, replacement). For a mistake that
+changes several places, text and replacement are tuples of the same length.
 """
 
 MUTATIONS = {
@@ -37,5 +38,43 @@ MUTATIONS = {
          ".D0(PCPlus4F), .D1(PCTargetE)", ".D0(PCTargetE), .D1(PCPlus4F)"),
         ("fetch address is PC+4", "ifu.sv",
          "assign ObiAddrF = PCF;", "assign ObiAddrF = PCPlus4F;"),
+    ],
+    "02-decode": [
+        ("B format: imm[11] taken from bit 31", "extend.sv",
+         "InstrD[7], InstrD[30:25], InstrD[11:8]", "InstrD[31], InstrD[30:25], InstrD[11:8]"),
+        ("J format: fields in the wrong order", "extend.sv",
+         "InstrD[19:12], InstrD[20], InstrD[30:21]", "InstrD[20], InstrD[19:12], InstrD[30:21]"),
+        ("store writes a register", "idudec.sv",
+         "OP_STORE:  ControlsD = {1'b0", "OP_STORE:  ControlsD = {1'b1"),
+        ("lui adds rs1 instead of zero", "idudec.sv",
+         "OP_LUI:    ControlsD = {1'b1, IMM_U, SRCA_ZERO", "OP_LUI:    ControlsD = {1'b1, IMM_U, SRCA_RF  "),
+        ("sub decoded from bit 30 alone", "idudec.sv",
+         "assign RtypeSubD = Funct7b5D & OpD[5];", "assign RtypeSubD = Funct7b5D;"),
+        ("x0 treated like any other register", "regfile.sv",
+         ("if (WE3 & (A3 != 5'b0))", "assign RD1 = (A1 == 5'b0) ? 32'b0 : (WE3",
+          "assign RD2 = (A2 == 5'b0) ? 32'b0 : (WE3"),
+         ("if (WE3)", "assign RD1 = (WE3", "assign RD2 = (WE3")),
+        ("no write-first bypass", "regfile.sv",
+         "(WE3 & (A2 == A3)) ? WD3 : RF[A2]", "RF[A2]"),
+        ("bypass ignores WE3", "regfile.sv",
+         "(WE3 & (A1 == A3)) ? WD3", "(A1 == A3) ? WD3"),
+    ],
+    "03-execute": [
+        ("SRA without $signed: shifts in zeros", "alu.sv",
+         "ALU_SRA:  Y = $unsigned($signed(A) >>> B[4:0]);", "ALU_SRA:  Y = A >>> B[4:0];"),
+        ("SLT compares unsigned", "alu.sv",
+         "ALU_SLT:  Y = {31'b0, $signed(A) < $signed(B)};", "ALU_SLT:  Y = {31'b0, A < B};"),
+        ("shift amount uses all of B", "alu.sv",
+         "ALU_SLL:  Y = A << B[4:0];", "ALU_SLL:  Y = A << B;"),
+        ("blt compares unsigned", "branchcmp.sv",
+         "$signed(A) < $signed(B)", "A < B"),
+        ("auipc and lui operands swapped", "ieu.sv",
+         ".D1(PCE), .D2(32'b0)", ".D1(32'b0), .D2(PCE)"),
+        ("jalr target keeps bit 0", "ieu.sv",
+         "assign JalrTargetE = {ALUResultE[31:1], 1'b0};", "assign JalrTargetE = ALUResultE;"),
+        ("redirect not gated with ReadyM", "ieu.sv",
+         "assign PCSrcE = ValidEReg & ReadyM &", "assign PCSrcE = ValidEReg &"),
+        ("redirect not qualified with valid", "ieu.sv",
+         "assign PCSrcE = ValidEReg & ReadyM &", "assign PCSrcE = ReadyM &"),
     ],
 }

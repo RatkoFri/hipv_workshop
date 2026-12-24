@@ -173,12 +173,15 @@ def check_mutations(ex):
     with tempfile.TemporaryDirectory() as tmp:
         for i, (name, fname, old, new) in enumerate(muts):
             src = Path(refs[fname]).read_text()
-            if src.count(old) != 1:
+            olds, news = (old, new) if isinstance(old, tuple) else ((old,), (new,))
+            if any(src.count(o) != 1 for o in olds):
                 report(False, f"{ex.name}: mistake '{name}': text not found once in {fname}")
                 continue
+            for o, n in zip(olds, news):
+                src = src.replace(o, n)
             path = Path(tmp) / f"m{i}" / fname
             path.parent.mkdir()
-            path.write_text(src.replace(old, new))
+            path.write_text(src)
             files = {n: p for n, p in refs.items()}
             files[fname] = str(path)
             res = run_variant(ex, f"mut{i}", files)
@@ -213,7 +216,8 @@ def check_readme(ex, states):
     refs = own_files(ex)
     blocks = MARK.findall(text)
     sol = [b for b in blocks if b[0] == "solution"]
-    report(sorted(b[2] for b in sol) == sorted(refs),
+    local = [name for name in refs if "/" not in name]   # not files of earlier exercises
+    report(sorted(b[2] for b in sol) == sorted(local),
            f"{ex.name}: README has a checked Solution block for every own file")
     for kind, step, fname, code in blocks:
         if kind == "solution":
