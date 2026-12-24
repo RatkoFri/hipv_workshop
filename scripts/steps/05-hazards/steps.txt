@@ -1,0 +1,5 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+# Part 2 (Steps 4 and 5) is reading waveforms: no code, no step state.
+1: hazard.sv=step1/hazard.sv
+2: hazard.sv=step2/hazard.sv
+3: hazard.sv=REF

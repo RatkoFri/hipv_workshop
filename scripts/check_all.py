@@ -88,7 +88,10 @@ def outcomes(res, entries):
         if test == "*":
             out.extend(tests.values() or [False])
         else:
-            out.append(tests.get(test, False))
+            # a parametrized test is reported as test/param=value, once per value
+            found = [ok for name, ok in tests.items()
+                     if name == test or name.startswith(test + "/")]
+            out.extend(found or [False])
     return out
 
 
@@ -110,8 +113,11 @@ def check_solution(ex):
 
 
 def check_starter(ex, steps):
-    make(ex)
-    res = results(ex)
+    # files of earlier exercises (../NN-name/file.sv) come from the reference: in a fresh
+    # clone they are unfinished starters, and this check is about this exercise's files
+    args = ["USE_REF=earlier"] if any("/" in n for n in own_files(ex)) else []
+    make(ex, *args)
+    res = results(ex, *args)
     report(all(r is not None for r in res.values()),
            f"{ex.name}: starter compiles ({', '.join(res)})")
     for step, entries in steps:
@@ -140,7 +146,7 @@ def step_states(ex):
         return None
     refs = own_files(ex)
     base = REPO / "scripts" / "steps" / ex.name
-    state = {name: str(ex / name) for name in refs}
+    state = {name: refs[name] if "/" in name else str(ex / name) for name in refs}
     states = {}
     for step, changes in order:
         for name, src in changes.items():

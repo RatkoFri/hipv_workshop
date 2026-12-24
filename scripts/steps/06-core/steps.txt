@@ -1,0 +1,5 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+# Files of Exercises 1-5 come from the reference in every state.
+1: hipv_core.sv=step1/hipv_core.sv
+2: hipv_core.sv=step2/hipv_core.sv
+3: hipv_core.sv=REF

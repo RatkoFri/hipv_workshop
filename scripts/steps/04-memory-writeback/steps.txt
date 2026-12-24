@@ -1,0 +1,5 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+1: lsuctrl.sv=REF
+2: lsu.sv=step2/lsu.sv
+3: lsu.sv=REF
+4: wbu.sv=REF
