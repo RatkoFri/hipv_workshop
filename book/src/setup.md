@@ -55,7 +55,17 @@ pass it to `make`, for example `make CROSS=riscv-none-elf-`.
 ## Route B: everything in Docker (Linux, macOS, Windows)
 
 HIPV has a Docker image with every tool: Verilator, cocotb, RISC-V GCC, and the FPGA
-tools. Build it once (several GB, and it takes a while):
+tools. Download it once (several GB) and give it the short name the scripts use:
+
+```sh
+docker pull ghcr.io/ratkofri/hipv-anvil:2026.12
+docker tag ghcr.io/ratkofri/hipv-anvil:2026.12 hipv-anvil
+```
+
+The user in this image has the user ID 1000, which is the usual ID of the first user on
+Linux. If `id -u` prints another number on your Linux computer, files written in
+`/work` would belong to someone else: build the image yourself instead, which takes
+about an hour:
 
 ```sh
 make -C hipv docker-build
@@ -82,7 +92,7 @@ The summary at the end must show three `PASS` lines. If it does, you are ready.
 ## The FPGA board
 
 Only for Exercise 9, and only if you have a Digilent Nexys A7 board. The FPGA tools
-run in the Docker image of route B, so build that image even if you use route A for
+run in the Docker image of route B, so download that image even if you use route A for
 everything else.
 
 | Your computer | Programming the board |

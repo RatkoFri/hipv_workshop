@@ -110,14 +110,14 @@ byte gets eight copies of its bit 7.
 In HIPV, the handshake of the Memory stage is given in Exercise 4. It shows how a memory
 instruction holds the stage: `MemOpM` marks a load or store, and the stage is valid and
 ready only when it is not a memory instruction or the access is done (`DoneM`). From
-[`rtl/core/lsu/lsu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/core/lsu/lsu.sv):
+[`rtl/core/lsu/lsu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/lsu/lsu.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/core/lsu/lsu.sv:59:61}}
 ```
 
 And Writeback, from
-[`rtl/core/wbu/wbu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/core/wbu/wbu.sv),
+[`rtl/core/wbu/wbu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/wbu/wbu.sv),
 has nobody to wait for:
 
 ```systemverilog

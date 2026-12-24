@@ -122,7 +122,7 @@ one `if` per arrow that leaves it:
 changes at the next edge.*
 
 In HIPV, the register is the generic block `flopenr`, from
-[`rtl/generic/flopenr.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/generic/flopenr.sv):
+[`rtl/generic/flopenr.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/generic/flopenr.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/generic/flopenr.sv:9:18}}

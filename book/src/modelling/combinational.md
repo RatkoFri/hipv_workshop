@@ -128,7 +128,7 @@ is missing, but the habit costs nothing.
 
 In HIPV, the simplest combinational blocks are the generic ones every stage is built
 from. The two-input multiplexer, from
-[`rtl/generic/mux2.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/generic/mux2.sv),
+[`rtl/generic/mux2.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/generic/mux2.sv),
 is one conditional expression with a width parameter:
 
 ```systemverilog

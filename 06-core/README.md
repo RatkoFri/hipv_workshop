@@ -256,7 +256,7 @@ Then go back to that exercise and run its own tests: they point to the step.
 
 ## Challenge
 
-Write your own program test in `test_hipv_core.py`. Compute the first ten Fibonacci
+Write your own program test, `test_fibonacci`, in `test_hipv_core.py`. Compute the first ten Fibonacci
 numbers in a loop and store them to `mem[0x00]` … `mem[0x24]`. The encoders are in
 [`hipv/tb/common/rv32i.py`](../hipv/tb/common/rv32i.py); copy the structure of
 `test_branch_loop`.

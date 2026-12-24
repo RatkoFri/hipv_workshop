@@ -110,7 +110,7 @@ The store stays in Memory until its bus transfer completes.*
 
 Each stage becomes one module, and the top level `hipv_core` only connects them. It has
 nothing but a clock, a reset and the two OBI master ports. From
-[`rtl/core/hipv_core.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/core/hipv_core.sv):
+[`rtl/core/hipv_core.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/hipv_core.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/core/hipv_core.sv:13:28}}

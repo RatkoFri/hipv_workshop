@@ -85,3 +85,15 @@ and [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid) 0.17.1, then run
 - The FPGA flow uses [Anvil](https://github.com/LogiSmith/Anvil) and the F4PGA tools,
   in a container based on [anvil-docker](https://github.com/jurevreca12/anvil-docker) by
   Jure Vreča.
+
+## License
+
+This repository uses a split license, as HIPV-SoC does. It was developed for the
+workshop run within [CC Chip.si](https://cc-chip.si/about/), the Slovenian Competence
+Center on Chips and Semiconductor Technologies.
+
+| Content | License |
+|---|---|
+| Source code: SystemVerilog, C, Python tests, Makefiles, scripts, in the exercises, `solutions/`, `common/`, `scripts/` and `book/examples/` | [MIT](LICENSE) |
+| Documentation: the book's text and figures in `book/src/`, and the Markdown files of the exercises and of this folder | [CC BY 4.0](LICENSE-docs) |
+| `hipv/` | its own [LICENSE](hipv/LICENSE) and [LICENSE-docs](hipv/LICENSE-docs) |

@@ -2,7 +2,7 @@
 
 The base integer instruction set RV32I, as HIPV implements it. This page is included
 from HIPV's
-[`docs/RV32I_reference.md`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/docs/RV32I_reference.md),
+[`docs/RV32I_reference.md`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/docs/RV32I_reference.md),
 sections 1–6.
 
 HIPV decodes every instruction below except `fence`, `ecall` and `ebreak`. These three,

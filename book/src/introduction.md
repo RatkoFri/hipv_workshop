@@ -95,3 +95,17 @@ actual values:
 Install the tools before the workshop: see [Setup](setup.md). Then run
 [Exercise 0](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/00-getting-started),
 which checks that everything works and builds a first counter.
+
+## Credits and license
+
+This book and its exercises were written for the workshop *Design your own RISC-V SoC*,
+run within [CC Chip.si](https://cc-chip.si/about/), the Slovenian Competence Center on
+Chips and Semiconductor Technologies. The processor and the SoC are
+[HIPV-SoC](https://github.com/RatkoFri/HIPV-SoC) by Ratko Pilipović. The structure and
+tone follow [*Bare-metal RISC-V on the SiFive FE310*](https://bulicp.github.io/riscv-fe310-book/welcome.html)
+by Patricio Bulić.
+
+The text and figures are licensed under
+[CC BY 4.0](https://github.com/RatkoFri/riscv-hipv-exercises/blob/main/LICENSE-docs),
+the code under the
+[MIT License](https://github.com/RatkoFri/riscv-hipv-exercises/blob/main/LICENSE).

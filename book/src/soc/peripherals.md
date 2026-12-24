@@ -80,7 +80,7 @@ write. The read data appears in the response phase, selected by `AddrQ`.*
 ## From model to SystemVerilog
 
 All excerpts come from
-[`rtl/periph/gpio.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/periph/gpio.sv).
+[`rtl/periph/gpio.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/periph/gpio.sv).
 
 **The slave interface: three flip-flops.** Every access takes one cycle, so the slave
 can always grant. `ObiRvalid` is the accepted request delayed by one flip-flop. Two
@@ -111,7 +111,7 @@ response.
 These three parts are the same in every HIPV peripheral. What differs is the function.
 The timer at `0x2000_1000` adds a 64-bit counter and a comparator behind the same
 interface. From
-[`rtl/periph/timer.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/periph/timer.sv):
+[`rtl/periph/timer.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/periph/timer.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/periph/timer.sv:90:94}}

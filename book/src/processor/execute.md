@@ -134,7 +134,7 @@ matter and a missing connection is easy to spot:
 
 In HIPV, the forwarding multiplexers in front of the operand selection are given in
 Exercise 3. They are the same pattern, with a `mux3`. From
-[`rtl/core/ieu/ieu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/core/ieu/ieu.sv):
+[`rtl/core/ieu/ieu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/ieu/ieu.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/core/ieu/ieu.sv:90:91}}

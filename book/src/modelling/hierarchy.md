@@ -133,7 +133,7 @@ Read each instance as a sentence: stage `s1` takes its input from `Valid01` and 
 answers on `Ready01`, and sends to stage `s2` on `Valid12` and `Data12`.
 
 In HIPV, every stage from Decode on has the same three lines. This is Decode, from
-[`rtl/core/idu/idu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/core/idu/idu.sv):
+[`rtl/core/idu/idu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/idu/idu.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/core/idu/idu.sv:45:53}}

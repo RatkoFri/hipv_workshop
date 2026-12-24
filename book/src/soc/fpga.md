@@ -76,7 +76,7 @@ depend on the board.
 
 **Memory that becomes BRAM.** Synthesis recognizes a memory from the way it is
 written: an array, written and read in a clocked block, with a registered output. From
-[`rtl/mem/sync_dual_port_RAM.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/mem/sync_dual_port_RAM.sv):
+[`rtl/mem/sync_dual_port_RAM.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/mem/sync_dual_port_RAM.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/mem/sync_dual_port_RAM.sv:35:40}}
@@ -94,14 +94,14 @@ would cost thousands of LUTs instead.
 Two flip-flops in series bring its release into the clock domain, and a small counter
 holds reset for 15 cycles after configuration, so the SoC starts even if the button is
 never pressed. From
-[`fpga/anvil/top.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/fpga/anvil/top.sv):
+[`fpga/anvil/top.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/fpga/anvil/top.sv):
 
 ```systemverilog
 {{#include ../../../hipv/fpga/anvil/top.sv:78:88}}
 ```
 
 **Pins and the clock period** are in the XDC file. From
-[`fpga/anvil/Nexys-A7-100T-Master.xdc`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/fpga/anvil/Nexys-A7-100T-Master.xdc):
+[`fpga/anvil/Nexys-A7-100T-Master.xdc`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/fpga/anvil/Nexys-A7-100T-Master.xdc):
 
 ```text
 {{#include ../../../hipv/fpga/anvil/Nexys-A7-100T-Master.xdc:12:14}}

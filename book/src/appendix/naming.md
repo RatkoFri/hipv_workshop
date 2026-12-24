@@ -2,7 +2,7 @@
 
 All HIPV code, and the code you write in the exercises, follows one set of rules. They
 are HIPV's
-[`NamingConvention.md`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/NamingConvention.md),
+[`NamingConvention.md`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/NamingConvention.md),
 summarized here with examples from the code.
 
 ## Names

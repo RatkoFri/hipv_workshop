@@ -1,0 +1,33 @@
+Design your own RISC-V SoC: book and exercise texts
+Copyright (c) 2026 Ratko Pilipović
+
+Developed for the workshop "Design your own RISC-V SoC", run within CC Chip.si,
+the Slovenian Competence Center on Chips and Semiconductor Technologies
+(https://cc-chip.si).
+
+The documentation of this repository, meaning the text and figures of the book
+under book/src/ and the Markdown files of the exercises and of the repository
+root, is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0).
+
+You are free to share (copy and redistribute the material in any medium or
+format) and adapt (remix, transform and build upon the material) for any
+purpose, even commercially, provided you give appropriate credit, provide a
+link to the license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+Source code is not covered by this file, including the code shown in or
+included into the book (book/examples/ and the excerpts from hipv/). It is
+licensed under the MIT License; see LICENSE.
+
+Not covered by either file:
+  hipv/                  a copy of HIPV SoC, under its own hipv/LICENSE and
+                         hipv/LICENSE-docs
+  book/mermaid.min.js    Mermaid, MIT License, Knut Sveidqvist and contributors
+  book/mermaid-init.js   from mdbook-mermaid, Mozilla Public License 2.0
+
+Suggested attribution:
+  "Design your own RISC-V SoC" by Ratko Pilipović, CC Chip.si,
+  licensed under CC BY 4.0, https://github.com/RatkoFri/riscv-hipv-exercises

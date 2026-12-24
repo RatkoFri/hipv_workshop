@@ -71,7 +71,7 @@ to select one of its registers.
 ## The model
 
 The address map of HIPV, from
-[`config/hipv_soc_pkg.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/config/hipv_soc_pkg.sv):
+[`config/hipv_soc_pkg.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/config/hipv_soc_pkg.sv):
 
 | Slave | Base | Size | Compared bits |
 |---|---|---|---|
@@ -107,7 +107,7 @@ Follow the store from the problem through it:
 
 **The address map is a package.** Every region is two constants, so the decoder, the
 crossbar and the SoC top level all use the same numbers. From
-[`config/hipv_soc_pkg.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/config/hipv_soc_pkg.sv):
+[`config/hipv_soc_pkg.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/config/hipv_soc_pkg.sv):
 
 ```systemverilog
 {{#include ../../../hipv/config/hipv_soc_pkg.sv:23:29}}
@@ -120,7 +120,7 @@ width of every per-slave signal in the crossbar.
 
 **The decoder is one comparator per region.** Each line of the table becomes one line
 of `always_comb`. From
-[`rtl/interconnect/obi_decoder.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/interconnect/obi_decoder.sv):
+[`rtl/interconnect/obi_decoder.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/interconnect/obi_decoder.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/interconnect/obi_decoder.sv:30:42}}
@@ -134,7 +134,7 @@ exactly that.
 the address phase, the crossbar stores for each master which slave owes it an answer,
 `PendSlave`, and in the response phase it uses that register to select `rvalid` and
 `rdata`. From
-[`rtl/interconnect/obi_xbar.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/interconnect/obi_xbar.sv):
+[`rtl/interconnect/obi_xbar.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/interconnect/obi_xbar.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/interconnect/obi_xbar.sv:168:170}}

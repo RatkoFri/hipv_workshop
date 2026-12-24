@@ -88,7 +88,7 @@ The reset sequence:
 ## From model to C
 
 **The startup code** is the reset sequence, line by line. From
-[`sw/bsp/crt0.S`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/sw/bsp/crt0.S):
+[`sw/bsp/crt0.S`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/bsp/crt0.S):
 
 ```text
 {{#include ../../../hipv/sw/bsp/crt0.S:22:41}}
@@ -98,7 +98,7 @@ The symbols `__stack_top`, `__bss_start` and `__bss_end` come from the linker sc
 
 **The linker script** gives every section a run address and, for `.data`, a load
 address. From
-[`sw/link.ld`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/sw/link.ld):
+[`sw/link.ld`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/link.ld):
 
 ```text
 {{#include ../../../hipv/sw/link.ld:69:76}}
@@ -109,7 +109,7 @@ holds its initial values at the matching code-window address. Because the window
 alias, those are the same words, and `crt0` needs no copy loop.
 
 **Registers** are one macro each. From
-[`sw/bsp/hipv.h`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/sw/bsp/hipv.h):
+[`sw/bsp/hipv.h`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/bsp/hipv.h):
 
 ```c
 {{#include ../../../hipv/sw/bsp/hipv.h:13}}
@@ -142,7 +142,7 @@ is turned on.
 
 **A polling driver.** The UART can take a new character only when its transmitter is
 empty. From
-[`sw/bsp/bsp.c`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/sw/bsp/bsp.c):
+[`sw/bsp/bsp.c`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/bsp/bsp.c):
 
 ```c
 {{#include ../../../hipv/sw/bsp/bsp.c:21:26}}

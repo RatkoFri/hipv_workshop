@@ -167,7 +167,7 @@ here two `flopenr` registers with an enable. The controller steers them through 
 
 In Exercise 1 the first part is already written for you. This is the start of the fetch
 controller, from
-[`rtl/core/ifu/ifuctrl.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/core/ifu/ifuctrl.sv):
+[`rtl/core/ifu/ifuctrl.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/ifu/ifuctrl.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/core/ifu/ifuctrl.sv:22:30}}

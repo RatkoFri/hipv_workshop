@@ -135,7 +135,7 @@ The write port is a register with an enable, and the read port is an indexed rea
 ```
 
 In HIPV, the instruction fields need no logic at all. They are wires, from
-[`rtl/core/idu/idu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/30ae7033371a360003879546bff86c206a7134cb/rtl/core/idu/idu.sv):
+[`rtl/core/idu/idu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/idu/idu.sv):
 
 ```systemverilog
 {{#include ../../../hipv/rtl/core/idu/idu.sv:60:64}}

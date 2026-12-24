@@ -63,3 +63,16 @@ USB devices. Build in the container, then flash from the host:
 The Docker setup is based on [anvil-docker](https://github.com/jurevreca12/anvil-docker)
 by Jure Vreča ([@jurevreca12](https://github.com/jurevreca12)), which packages the
 [Anvil](https://github.com/LogiSmith/Anvil) / F4PGA installer in a container. Thank you, Jure!
+
+## License
+
+HIPV SoC uses a split license, following the approach of other open educational
+RISC-V projects such as [HaDes-V](https://github.com/tscheipel/HaDes-V):
+
+| Content | License |
+|---------|---------|
+| Source code: RTL (`rtl/`, `fpga/`, `syn/`), software (`sw/`), testbenches (`tb/`, `tests/`), scripts, Docker files, Makefiles, and code examples in `docs/` | [MIT](LICENSE) |
+| Documentation: text, figures and PDFs in `docs/`, and the Markdown files in the repository root | [CC BY 4.0](LICENSE-docs) |
+
+The Nexys A7 pin assignments in `fpga/anvil/*.xdc` are derived from Digilent's
+master XDC files.
