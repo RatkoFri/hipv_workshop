@@ -377,5 +377,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 6 — The core** you connect your own modules from Exercises 1–5 into the
+In [**Exercise 6 — The core**](../06-core/README.md) you connect your own modules from Exercises 1–5 into the
 complete processor.

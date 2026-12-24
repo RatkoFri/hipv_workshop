@@ -598,5 +598,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 5 — Hazards** you write the forwarding unit that lets an instruction use
+In [**Exercise 5 — Hazards and forwarding**](../05-hazards/README.md) you write the forwarding unit that lets an instruction use
 a result before it is written back.

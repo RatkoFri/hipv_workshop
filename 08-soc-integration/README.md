@@ -604,5 +604,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 9 — Driver and FPGA** you write the C driver for the PWM and dim an LED
+In [**Exercise 9 — Driver and FPGA**](../09-driver-fpga/README.md) you write the C driver for the PWM and dim an LED
 on the board.

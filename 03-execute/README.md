@@ -547,5 +547,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 4 — Memory access and writeback** you connect Execute to the data bus:
+In [**Exercise 4 — Memory access and writeback**](../04-memory-writeback/README.md) you connect Execute to the data bus:
 load and store bytes, and choose the value that is written back.

@@ -765,5 +765,5 @@ async def test_corner_case(dut):
 
 ## What's next
 
-In **Exercise 8 — SoC integration** you give the PWM its address in the SoC and connect
+In [**Exercise 8 — SoC integration**](../08-soc-integration/README.md) you give the PWM its address in the SoC and connect
 it to the crossbar.

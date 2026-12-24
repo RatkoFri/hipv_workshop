@@ -503,5 +503,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 3 — Execute** you build the ALU and the branch comparator, and select the
+In [**Exercise 3 — Execute**](../03-execute/README.md) you build the ALU and the branch comparator, and select the
 operands that your decoder asked for.

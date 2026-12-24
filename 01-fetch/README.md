@@ -546,5 +546,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 2 — Instruction decode** you take the instruction from the IFU and turn
+In [**Exercise 2 — Instruction decode**](../02-decode/README.md) you take the instruction from the IFU and turn
 its bits into control signals and operands.

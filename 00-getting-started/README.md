@@ -380,5 +380,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 1 — Instruction fetch** you combine registers like these with a state
+In [**Exercise 1 — Instruction fetch**](../01-fetch/README.md) you combine registers like these with a state
 machine, and build the first stage of the processor.

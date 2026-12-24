@@ -355,5 +355,5 @@ void pwm_disable(void)
 ## What's next
 
 This was the last exercise. You designed a peripheral from its specification, put it
-in the SoC and wrote its driver. The book's appendices map every chapter to its source
-files, if you want to go further.
+in the SoC and wrote its driver. [Appendix A](../book/src/appendix/source-map.md) of the book maps every chapter to its
+source files, if you want to go further. Back to the [list of exercises](../README.md#exercises).

@@ -418,5 +418,5 @@ endmodule
 
 ## What's next
 
-In **Exercise 7 — PWM** you leave the processor and write a peripheral of your own,
+In [**Exercise 7 — A PWM peripheral**](../07-pwm/README.md) you leave the processor and write a peripheral of your own,
 from a specification.
