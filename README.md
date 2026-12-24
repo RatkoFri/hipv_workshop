@@ -11,8 +11,8 @@ hardware first, then write synthesizable SystemVerilog, and test it with cocotb 
 Verilator. On the last day you add a peripheral of your own to the SoC, write its
 driver in C and run it on an FPGA.
 
-> **Work in progress.** Exercises 0–7 and book chapters 1–12 are ready. Exercises
-> 8–9 and chapters 13–14 are being written.
+> **Work in progress.** Exercises 0–8 and book chapters 1–12 are ready. Exercise 9
+> and chapters 13–14 are being written.
 
 ## Exercises
 
@@ -26,7 +26,7 @@ driver in C and run it on an FPGA.
 | 5  | [`05-hazards/`](05-hazards/README.md) | 2 | The forwarding unit, and reading waveforms of hazards. |
 | 6  | [`06-core/`](06-core/README.md) | 3 | Connect the stages into the core and run programs on your own modules. |
 | 7  | [`07-pwm/`](07-pwm/README.md) | 3–4 | A PWM peripheral, from its specification to tests you write yourself. |
-| 8  | `08-soc-integration/`   | 4 | Add the PWM to the address map and the SoC. |
+| 8  | [`08-soc-integration/`](08-soc-integration/README.md) | 4 | Add the PWM to the address map and the SoC. |
 | 9  | `09-driver-fpga/`       | 4 | A C driver for the PWM, and the design on the FPGA board. |
 
 ## Prerequisites

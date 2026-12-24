@@ -1,0 +1,4 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+1: hipv_soc_pkg.sv=REF socmap.py=REF
+2: obi_decoder.sv=REF
+3: hipv_soc.sv=REF

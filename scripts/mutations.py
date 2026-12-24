@@ -143,4 +143,17 @@ MUTATIONS = {
         ("no response to a write", "pwm.sv",
          ".D(Accept),       .Q(ObiRvalid));", ".D(Accept & ~ObiWe), .Q(ObiRvalid));"),
     ],
+    "08-soc-integration": [
+        ("PWM decoded with the 64 KiB compare", "obi_decoder.sv",
+         "SlaveSel[SLAVE_PWM]   = (Addr[31:PERIPH_LSB] == PWM_BASE[31:PERIPH_LSB]);",
+         "SlaveSel[SLAVE_PWM]   = (Addr[31:MEM_LSB] == PWM_BASE[31:MEM_LSB]);"),
+        ("PWM region overlaps the GPIO", "hipv_soc_pkg.sv",
+         "PWM_BASE   = 32'h2000_3000;", "PWM_BASE   = 32'h2000_2000;"),
+        ("socmap.py not in step with the package", "socmap.py",
+         '"PWM": (0x2000_3000, 0x0000_1000),', '"PWM": (0x2000_4000, 0x0000_1000),'),
+        ("PWM connected to the address of another slave port", "hipv_soc.sv",
+         ".ObiAddr(SAddr[SLAVE_PWM*32 +: 32])", ".ObiAddr(SAddr[SLAVE_GPIO*32 +: 32])"),
+        ("decoder line for the PWM missing", "obi_decoder.sv",
+         "    SlaveSel[SLAVE_PWM]   = (Addr[31:PERIPH_LSB] == PWM_BASE[31:PERIPH_LSB]);\n", ""),
+    ],
 }

@@ -16,6 +16,8 @@
 #                                                # exercise-specific option
 #   CHECK_ARGS       = CHECK=1                   # optional: arguments that
 #                                                # scripts/check_all.sh adds to every make
+#   PY_FILES         = socmap.py                 # optional: Python files the participant
+#                                                # edits; tests load them with ownpy.load
 #   include ../common/exercise.mk
 #
 # Use '=' (not ':=') in the leaf Makefile, so that $(HIPV) is expanded here.
@@ -154,6 +156,9 @@ COMPILE_ARGS += $($(_TARGET)_ARGS)
 ifneq ($(SOLUTION),1)
   COMPILE_ARGS += -Wno-fatal -Werror-LATCH -Werror-MULTIDRIVEN -Werror-BLKSEQ
 endif
+
+# Python files the participant edits, as chosen above (see common/ownpy.py).
+export HIPV_OWN_PY := $(foreach f,$(PY_FILES),$(basename $(f))=$(call resolve,$(f)))
 
 # Tell the tests which variant runs, for their messages.
 export HIPV_EXERCISE_VARIANT := $(VARIANT)
