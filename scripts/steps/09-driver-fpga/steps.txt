@@ -1,0 +1,3 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+1: pwm.h=REF pwm.c=step1/pwm.c
+2: pwm.c=REF

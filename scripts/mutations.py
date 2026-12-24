@@ -156,4 +156,16 @@ MUTATIONS = {
         ("decoder line for the PWM missing", "obi_decoder.sv",
          "    SlaveSel[SLAVE_PWM]   = (Addr[31:PERIPH_LSB] == PWM_BASE[31:PERIPH_LSB]);\n", ""),
     ],
+    "09-driver-fpga": [
+        ("PWM base address of the GPIO", "pwm.h",
+         "#define PWM_BASE    0x20003000u", "#define PWM_BASE    0x20002000u"),
+        ("PERIOD and DUTY offsets swapped", "pwm.h",
+         ("#define PWM_PERIOD  REG32(PWM_BASE + 0x04)", "#define PWM_DUTY    REG32(PWM_BASE + 0x08)"),
+         ("#define PWM_PERIOD  REG32(PWM_BASE + 0x08)", "#define PWM_DUTY    REG32(PWM_BASE + 0x04)")),
+        ("pwm_init does not enable", "pwm.c",
+         "    PWM_CTRL   = PWM_CTRL_EN;\n", ""),
+        ("pwm_disable clears DUTY instead of EN", "pwm.c",
+         "void pwm_disable(void)\n{\n    PWM_CTRL = 0;",
+         "void pwm_disable(void)\n{\n    PWM_DUTY = 0;"),
+    ],
 }
