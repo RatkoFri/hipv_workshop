@@ -9,8 +9,13 @@
 #                                                # ../01-fetch/ifu.sv: own file of an earlier exercise
 #   ifu_TESTS        = test_ifu
 #   ifu_ARGS         = -GWIDTH=4                 # optional extra Verilator arguments
+#   ifu_TESTDIR      = $(SOLUTIONS)/01-fetch     # optional: test modules live elsewhere
 #   REF_ifuctrl.sv   = $(HIPV)/rtl/core/ifu/ifuctrl.sv   # reference for each own file
 #   STEP_1_TESTS     = test_a test_b             # tests that belong to README step 1
+#   VARIANT_SUFFIX   = check                     # optional: own build folders for an
+#                                                # exercise-specific option
+#   CHECK_ARGS       = CHECK=1                   # optional: arguments that
+#                                                # scripts/check_all.sh adds to every make
 #   include ../common/exercise.mk
 #
 # Use '=' (not ':=') in the leaf Makefile, so that $(HIPV) is expanded here.
@@ -58,6 +63,9 @@ endif
 ifeq ($(WAVES),1)
   VARIANT := $(VARIANT)-waves
 endif
+ifneq ($(VARIANT_SUFFIX),)
+  VARIANT := $(VARIANT)-$(VARIANT_SUFFIX)
+endif
 ifneq ($(BUILD_TAG),)
   VARIANT := $(VARIANT)-$(BUILD_TAG)
 endif
@@ -82,7 +90,7 @@ ifndef _TARGET
 
 TESTCASES     := $(sort $(subst $(comma),$(space),$(COCOTB_TESTCASE)))
 defined_tests  = $(shell sed -n 's/^async def \(test_[A-Za-z0-9_]*\).*/\1/p' \
-                   $(addprefix $(EX_DIR)/,$(addsuffix .py,$($(1)_TESTS))))
+                   $(addprefix $(or $($(1)_TESTDIR),$(EX_DIR))/,$(addsuffix .py,$($(1)_TESTS))))
 selected       = $(if $(TESTCASES),$(filter $(TESTCASES),$(call defined_tests,$(1))),all)
 RUN_TARGETS   := $(foreach t,$(TARGETS),$(if $(call selected,$(t)),$(t)))
 ALL_DEFINED   := $(foreach t,$(TARGETS),$(call defined_tests,$(t)))
@@ -91,7 +99,7 @@ tc_arg         = $(if $(TESTCASES),$(subst $(space),$(comma),$(call selected,$(1
 results_of     = $(EX_DIR)/sim_build/$(1)-$(VARIANT)/results.xml
 
 .DEFAULT_GOAL := all
-.PHONY: all clean print-steps print-results print-own
+.PHONY: all clean print-steps print-results print-own print-check-args
 
 all:
 ifneq ($(UNKNOWN_TESTS),)
@@ -116,6 +124,9 @@ print-steps:
 
 print-own:
 	@$(foreach v,$(sort $(filter REF_%,$(.VARIABLES))),echo "$(v:REF_%=%)=$($(v))";)
+
+print-check-args:
+	@echo "$(CHECK_ARGS)"
 
 print-results:
 	@$(foreach t,$(RUN_TARGETS),echo "$(t)=$(call results_of,$(t))";)
@@ -148,7 +159,7 @@ endif
 export HIPV_EXERCISE_VARIANT := $(VARIANT)
 
 # Shared Python helpers: hipv/tb/common (via Makefile.include) and common/.
-export PYTHONPATH := $(COMMON_DIR):$(PYTHONPATH)
+export PYTHONPATH := $(COMMON_DIR):$(if $($(_TARGET)_TESTDIR),$($(_TARGET)_TESTDIR):)$(PYTHONPATH)
 
 # The driver passes COCOTB_TESTCASE; cocotb 2.x warns that it is deprecated.
 export PYTHONWARNINGS := ignore:COCOTB_TESTCASE is deprecated

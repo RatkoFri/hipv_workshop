@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="210" viewBox="0 0 640 210" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <rect width="640" height="210" fill="white"/>
+  <!-- labels -->
+  <text x="10" y="44">clk</text>
+  <text x="10" y="94">input</text>
+  <text x="10" y="144">output</text>
+  <!-- clock: rising at 120, 280, 440, 600; falling at 200, 360, 520 -->
+  <path d="M80 55 L120 55 L120 30 L200 30 L200 55 L280 55 L280 30 L360 30 L360 55 L440 55 L440 30 L520 30 L520 55 L600 55 L600 30 L630 30"
+        stroke="#222" stroke-width="2" fill="none"/>
+  <!-- input changes at falling edge 200 -->
+  <path d="M80 80 L200 80 L206 105 L630 105" stroke="#222" stroke-width="2" fill="none"/>
+  <path d="M80 105 L200 105 L206 80 L630 80" stroke="#222" stroke-width="2" fill="none"/>
+  <text x="120" y="97">old</text>
+  <text x="300" y="97">new value</text>
+  <!-- output (registered) changes at rising edge 280 -->
+  <path d="M80 130 L280 130 L286 155 L630 155" stroke="#222" stroke-width="2" fill="none"/>
+  <path d="M80 155 L280 155 L286 130 L630 130" stroke="#222" stroke-width="2" fill="none"/>
+  <text x="150" y="147">old</text>
+  <text x="380" y="147">follows the input</text>
+  <!-- markers -->
+  <line x1="200" y1="20" x2="200" y2="170" stroke="#b5532a" stroke-dasharray="4 3"/>
+  <text x="140" y="186" fill="#b5532a">1. drive inputs</text>
+  <text x="140" y="201" fill="#b5532a">at the falling edge</text>
+  <line x1="280" y1="20" x2="280" y2="170" stroke="#2a6fb5" stroke-dasharray="4 3"/>
+  <text x="270" y="186" fill="#2a6fb5">2. the design samples</text>
+  <text x="270" y="201" fill="#2a6fb5">at the rising edge</text>
+  <line x1="290" y1="20" x2="290" y2="170" stroke="#3a8a3a" stroke-dasharray="2 2"/>
+  <text x="440" y="186" fill="#3a8a3a">3. check outputs after</text>
+  <text x="440" y="201" fill="#3a8a3a">they have settled</text>
+</svg>

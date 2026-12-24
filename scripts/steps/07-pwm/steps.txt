@@ -1,0 +1,7 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+# Steps 1 and 3 are the participant's own tests (test_pwm.py): their README blocks are
+# compared with the reference test; make CHECK=1 runs the full test instead.
+1: test_pwm.py=REF
+2: pwm.sv=step2/pwm.sv
+3: test_pwm.py=REF
+4: pwm.sv=REF

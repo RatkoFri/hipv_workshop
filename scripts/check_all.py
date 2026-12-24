@@ -40,10 +40,21 @@ def report(ok, what):
     return ok
 
 
-def make(ex, *args, quiet=True):
-    proc = subprocess.run(["make", "--no-print-directory", *args], cwd=ex,
+_CHECK_ARGS = {}
+
+
+def check_args(ex):
+    """CHECK_ARGS of the exercise Makefile: added to every make call for it."""
+    if ex not in _CHECK_ARGS:
+        proc = subprocess.run(["make", "--no-print-directory", "print-check-args"], cwd=ex,
+                              capture_output=True, text=True)
+        _CHECK_ARGS[ex] = proc.stdout.split() if proc.returncode == 0 else []
+    return _CHECK_ARGS[ex]
+
+
+def make(ex, *args):
+    return subprocess.run(["make", "--no-print-directory", *check_args(ex), *args], cwd=ex,
                           capture_output=True, text=True)
-    return proc
 
 
 def make_lines(ex, target, *args):

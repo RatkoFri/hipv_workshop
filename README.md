@@ -11,8 +11,8 @@ hardware first, then write synthesizable SystemVerilog, and test it with cocotb 
 Verilator. On the last day you add a peripheral of your own to the SoC, write its
 driver in C and run it on an FPGA.
 
-> **Work in progress.** Exercises 0 and 1 and book chapter 6 are ready. The rest is
-> being written.
+> **Work in progress.** Exercises 0–7 and book chapters 1–10 are ready. Exercises
+> 8–9 and the SoC chapters are being written.
 
 ## Exercises
 
@@ -20,12 +20,12 @@ driver in C and run it on an FPGA.
 | -- | ----------------------- | --- | ----------- |
 | 0  | [`00-getting-started/`](00-getting-started/README.md) | 1 | Set up the tools, build a counter structurally and behaviourally. |
 | 1  | [`01-fetch/`](01-fetch/README.md) | 1 | Design the fetch state machine and the PC datapath. |
-| 2  | `02-decode/`            | 1 | Immediate extension, the decode table and the register file. |
-| 3  | `03-execute/`           | 2 | The ALU, branch comparison and operand selection. |
-| 4  | `04-memory-writeback/`  | 2 | The load/store controller, byte lanes and the result multiplexer. |
-| 5  | `05-hazards/`           | 2 | The forwarding unit, and reading waveforms of hazards. |
-| 6  | `06-core/`              | 3 | Connect the stages into the core and run programs on your own modules. |
-| 7  | `07-pwm/`               | 3–4 | A PWM peripheral, from its specification to tests you write yourself. |
+| 2  | [`02-decode/`](02-decode/README.md) | 1 | Immediate extension, the decode table and the register file. |
+| 3  | [`03-execute/`](03-execute/README.md) | 2 | The ALU, branch comparison and operand selection. |
+| 4  | [`04-memory-writeback/`](04-memory-writeback/README.md) | 2 | The load/store controller, byte lanes and the result multiplexer. |
+| 5  | [`05-hazards/`](05-hazards/README.md) | 2 | The forwarding unit, and reading waveforms of hazards. |
+| 6  | [`06-core/`](06-core/README.md) | 3 | Connect the stages into the core and run programs on your own modules. |
+| 7  | [`07-pwm/`](07-pwm/README.md) | 3–4 | A PWM peripheral, from its specification to tests you write yourself. |
 | 8  | `08-soc-integration/`   | 4 | Add the PWM to the address map and the SoC. |
 | 9  | `09-driver-fpga/`       | 4 | A C driver for the PWM, and the design on the FPGA board. |
 
