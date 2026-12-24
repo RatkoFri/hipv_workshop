@@ -64,8 +64,8 @@ docker tag ghcr.io/ratkofri/hipv-anvil:2026.12 hipv-anvil
 
 The user in this image has the user ID 1000, which is the usual ID of the first user on
 Linux. If `id -u` prints another number on your Linux computer, files written in
-`/work` would belong to someone else: build the image yourself instead, which takes
-about an hour:
+`/work` would belong to someone else: build the image yourself instead. That took
+10 minutes on a 24-core computer with a fast network, and takes longer on a laptop:
 
 ```sh
 make -C hipv docker-build
