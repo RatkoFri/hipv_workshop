@@ -13,8 +13,9 @@ For every exercise folder NN-name/ with a Makefile:
 and for the book: mdbook build without warnings, internal links resolve, and the
 examples in book/examples pass their tests.
 
-Usage: python3 scripts/check_all.py [exercise ...] [--quick] [--no-book]
+Usage: python3 scripts/check_all.py [exercise ...] [--quick] [--no-book] [--book]
   --quick   skip steps and mutations
+  --book    check only the book
 """
 
 import re
@@ -293,6 +294,8 @@ def main(argv):
     exercises = sorted(p for p in REPO.glob("[0-9][0-9]-*") if (p / "Makefile").exists())
     if names:
         exercises = [p for p in exercises if p.name in names]
+    if "--book" in argv:                      # only the book
+        exercises, names = [], []
     for ex in exercises:
         print(f"== {ex.name}")
         steps = steps_of(ex)
