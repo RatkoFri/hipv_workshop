@@ -1,0 +1,4 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+1: counter.sv=REF
+2: counterbeh.sv=REF
+C: countermod.sv=REF

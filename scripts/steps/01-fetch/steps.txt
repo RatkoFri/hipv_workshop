@@ -1,0 +1,8 @@
+# State of the exercise after each README step, for scripts/check_all.sh.
+# Each line: step: file=source. Files not listed keep their state from the step
+# before (the starter file at first). REF means the reference file.
+1: ifuctrl.sv=step1/ifuctrl.sv
+2: ifuctrl.sv=step2/ifuctrl.sv
+3: ifuctrl.sv=step3/ifuctrl.sv
+4: ifu.sv=REF
+C: ifuctrl.sv=REF

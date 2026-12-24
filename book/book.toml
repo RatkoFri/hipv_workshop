@@ -1,0 +1,16 @@
+[book]
+title = "Design your own RISC-V SoC"
+authors = ["Ratko Pilipović"]
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
