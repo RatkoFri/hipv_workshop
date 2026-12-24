@@ -12,8 +12,8 @@ Exercises 7-9 in it:
     fpga/anvil/top.sv, *.xdc       from 09-driver-fpga/fpga/ (PwmOut on LED9)
     scripts/anvil_flow.py          HIPV's, with pwm.sv added to its list of sources
 
-Then it runs anvil_flow.py in the copy: directly if `anvil` is on PATH, otherwise in
-Docker (image $HIPV_DOCKER_IMAGE, default hipv-anvil; see hipv/docker/).
+Then it runs anvil_flow.py in the copy: directly if Anvil is installed (also inside
+HIPV's container), otherwise in Docker (image $HIPV_DOCKER_IMAGE, default hipv-anvil; see hipv/docker/).
 
 Usage:
     python3 fpga_flow.py build --firmware sim_build/board/build/pwmdemo.hex
@@ -84,7 +84,8 @@ def make_tree(firmware, use_ref):
 
 def run_flow(flow_args):
     """Run anvil_flow.py in the copy: on the host if anvil is there, else in Docker."""
-    if shutil.which("anvil"):
+    # anvil on PATH, or where HIPV's Docker image puts it (we are inside the container)
+    if shutil.which("anvil") or os.path.isfile(os.path.expanduser("~/opt/anvil/anvil.py")):
         cmd = [sys.executable, "scripts/anvil_flow.py"] + flow_args
         cwd = TREE
     else:

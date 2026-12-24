@@ -11,8 +11,8 @@ hardware first, then write synthesizable SystemVerilog, and test it with cocotb 
 Verilator. On the last day you add a peripheral of your own to the SoC, write its
 driver in C and run it on an FPGA.
 
-> **Work in progress.** All exercises and book chapters 1–14 are ready. The
-> introduction, the appendices and the setup page are being written.
+The theory behind every exercise is in the book in [`book/`](book/src/SUMMARY.md):
+fourteen short chapters, one per topic, each ending with its exercise.
 
 ## Exercises
 
@@ -31,10 +31,13 @@ driver in C and run it on an FPGA.
 
 ## Prerequisites
 
-- Verilator 5.036 or newer, Python 3.10 or newer, `make`, and a waveform viewer
-  (GTKWave or Surfer).
-- cocotb 2.0 or newer, installed in a Python environment (see Exercise 0, Step 0).
-- You know what a register and a state machine are, and you can read basic C.
+- You know what a register and a state machine are, and you can read basic C. You do
+  not need to know SystemVerilog or RISC-V yet.
+- Verilator 5.036 or newer, Python 3.10 or newer with cocotb 2.0 or newer, `make`, and
+  a waveform viewer (GTKWave or Surfer). For Exercise 9 also a RISC-V GCC and Docker.
+  Everything is also available in one Docker image.
+
+Install the tools **before the workshop**: follow [Setup](book/src/setup.md).
 
 ## How to use this repository
 
@@ -58,14 +61,27 @@ make                              # test my code
 make COCOTB_TESTCASE=test_name    # one test (several: test_a,test_b)
 make WAVES=1                      # also write a waveform, dump_<module>.vcd
 make SOLUTION=1                   # run the same tests on the reference
+make USE_REF=earlier              # modules of earlier exercises from the reference
 make clean
 ```
 
-## Reference
+An unfinished earlier exercise never blocks the next one: `USE_REF` takes its modules
+from the reference.
 
-`hipv/` is a copy of [HIPV-SoC](https://github.com/RatkoFri/HIPV-SoC) at the commit in
-`hipv/VERSION`. The style of the exercises and of the book follows
-[riscv-fe310-exercises](https://github.com/RatkoFri/riscv-fe310-exercises) and the book
-[*Bare-metal RISC-V on the SiFive FE310*](https://bulicp.github.io/riscv-fe310-book/welcome.html)
-by Patricio Bulić. The FPGA flow uses [Anvil](https://github.com/LogiSmith/Anvil) and
-[anvil-docker](https://github.com/jurevreca12/anvil-docker) by Jure Vreča.
+To read the book locally, install [mdBook](https://rust-lang.github.io/mdBook/) 0.5.0
+and [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid) 0.17.1, then run
+`mdbook serve book` and open the address it prints.
+
+## Credits
+
+- `hipv/` is a copy of [HIPV-SoC](https://github.com/RatkoFri/HIPV-SoC) by Ratko
+  Pilipović, at the commit in `hipv/VERSION`. The theory in the book comes from his
+  course notes *Designing a RISC-V SoC*.
+- The structure and tone of the exercises follow
+  [riscv-fe310-exercises](https://github.com/RatkoFri/riscv-fe310-exercises) by Patricio
+  Bulić, and those of the book follow
+  [*Bare-metal RISC-V on the SiFive FE310*](https://bulicp.github.io/riscv-fe310-book/welcome.html)
+  by Patricio Bulić.
+- The FPGA flow uses [Anvil](https://github.com/LogiSmith/Anvil) and the F4PGA tools,
+  in a container based on [anvil-docker](https://github.com/jurevreca12/anvil-docker) by
+  Jure Vreča.

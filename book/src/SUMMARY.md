@@ -2,6 +2,7 @@
 
 [Welcome](welcome.md)
 [Introduction](introduction.md)
+[Setup](setup.md)
 
 # Part I. Modelling hardware
 
