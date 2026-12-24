@@ -109,11 +109,30 @@ Follow the store from the problem through it:
 crossbar and the SoC top level all use the same numbers. From
 [`config/hipv_soc_pkg.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/config/hipv_soc_pkg.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/config/hipv_soc_pkg.sv:23:29
+txt ...
+inc ../../../hipv/config/hipv_soc_pkg.sv:40:45
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/config/hipv_soc_pkg.sv:23:29}}
+  // crossbar slaves
+  localparam int unsigned NUM_SLAVES = 5;
+  localparam int unsigned SLAVE_IMEM  = 0;
+  localparam int unsigned SLAVE_DMEM  = 1;
+  localparam int unsigned SLAVE_UART  = 2;
+  localparam int unsigned SLAVE_TIMER = 3;
+  localparam int unsigned SLAVE_GPIO  = 4;
 ...
-{{#include ../../../hipv/config/hipv_soc_pkg.sv:40:45}}
+  localparam logic [31:0] UART_BASE  = 32'h2000_0000;
+  localparam logic [31:0] UART_SIZE  = 32'h0000_1000;  // 4 KiB
+  localparam logic [31:0] TIMER_BASE = 32'h2000_1000;
+  localparam logic [31:0] TIMER_SIZE = 32'h0000_1000;  // 4 KiB
+  localparam logic [31:0] GPIO_BASE  = 32'h2000_2000;
+  localparam logic [31:0] GPIO_SIZE  = 32'h0000_1000;  // 4 KiB
 ```
+<!-- code: end -->
 
 The slave indices give each slave its bit in the select vector. `NUM_SLAVES` sets the
 width of every per-slave signal in the crossbar.
@@ -122,9 +141,27 @@ width of every per-slave signal in the crossbar.
 of `always_comb`. From
 [`rtl/interconnect/obi_decoder.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/interconnect/obi_decoder.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/interconnect/obi_decoder.sv:30:42
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/interconnect/obi_decoder.sv:30:42}}
+  localparam int unsigned MEM_LSB    = 16;  // memories are 64 KiB: compare Addr[31:16]
+  localparam int unsigned PERIPH_LSB = 12;  // peripherals are 4 KiB: compare Addr[31:12]
+
+  always_comb begin
+    SlaveSel = '0;
+    SlaveSel[SLAVE_IMEM]  = (Addr[31:MEM_LSB]    == IMEM_BASE[31:MEM_LSB]);
+    SlaveSel[SLAVE_DMEM]  = (Addr[31:MEM_LSB]    == DMEM_BASE[31:MEM_LSB]);
+    SlaveSel[SLAVE_UART]  = (Addr[31:PERIPH_LSB] == UART_BASE[31:PERIPH_LSB]);
+    SlaveSel[SLAVE_TIMER] = (Addr[31:PERIPH_LSB] == TIMER_BASE[31:PERIPH_LSB]);
+    SlaveSel[SLAVE_GPIO]  = (Addr[31:PERIPH_LSB] == GPIO_BASE[31:PERIPH_LSB]);
+  end
+
+  assign DecErr = ~|SlaveSel;
 ```
+<!-- code: end -->
 
 The default `SlaveSel = '0` covers the addresses of no region: then `DecErr` is 1. The
 result is **one-hot** as long as no two regions overlap, and the decoder test checks
@@ -136,9 +173,17 @@ the address phase, the crossbar stores for each master which slave owes it an an
 `rdata`. From
 [`rtl/interconnect/obi_xbar.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/interconnect/obi_xbar.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/interconnect/obi_xbar.sv:168:170
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/interconnect/obi_xbar.sv:168:170}}
+      assign MRvalid[m] = (PendValid[m] & SRvalid[PendSlave[m]]) | ErrPend[m];
+      assign MRdata[m*32 +: 32] = ErrPend[m] ? 32'b0
+                                             : SRdata[PendSlave[m]*32 +: 32];
 ```
+<!-- code: end -->
 
 `ErrPend` is the answer of the built-in error responder, described below. A slave does
 the same on a small scale: it stores the address of a read in the address phase, to

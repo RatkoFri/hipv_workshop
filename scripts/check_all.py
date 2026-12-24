@@ -10,8 +10,9 @@ For every exercise folder NN-name/ with a Makefile:
   5. readme     "Solution" code equals the reference file; step solutions match the
                 state after that step; relative links resolve
 
-and for the book: mdbook build without warnings, internal links resolve, and the
-examples in book/examples pass their tests.
+and for the book: mdbook build without warnings, the code excerpts equal their
+sources (scripts/sync_book.py), internal links resolve, and the examples in
+book/examples pass their tests.
 
 Usage: python3 scripts/check_all.py [exercise ...] [--quick] [--no-book] [--book]
   --quick   skip steps and mutations
@@ -296,6 +297,10 @@ def check_book():
     report(proc.returncode == 0 and not warnings,
            "book: mdbook build without errors or warnings"
            + ("".join(f"\n      {w}" for w in warnings)))
+    proc = subprocess.run([sys.executable, str(REPO / "scripts" / "sync_book.py"), "--check"],
+                          capture_output=True, text=True)
+    report(proc.returncode == 0, "book: code excerpts equal their source files"
+           + "".join(f"\n      {l}" for l in proc.stdout.splitlines()))
     for md in sorted((book / "src").rglob("*.md")):
         check_links(md)
     for ex in sorted(p for p in (book / "examples").iterdir() if (p / "Makefile").exists()):

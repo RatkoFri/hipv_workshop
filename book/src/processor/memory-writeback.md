@@ -95,34 +95,66 @@ which has its own test.
 the concatenation multiplies the offset by eight. The byte enables shift a single 1 to
 the lane of the offset.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/lanes16/lanes16.sv:store
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/lanes16/lanes16.sv:store}}
+  assign WData = StoreData << {Addr0, 3'b000};       // shift by 0 or 8 bits
+  assign Be    = Half ? 2'b11 : (2'b01 << Addr0);    // one or both lanes
 ```
+<!-- code: end -->
 
 **The load side** shifts the other way, then extends. The `if` chain lists the three
 cases from the table: a halfword passes unchanged, an unsigned byte gets zeros, a signed
 byte gets eight copies of its bit 7.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/lanes16/lanes16.sv:load
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/lanes16/lanes16.sv:load}}
+  assign Shifted = RawWord >> {Addr0, 3'b000};       // addressed byte to lane 0
+
+  always_comb
+    if (Half)          LoadData = Shifted;
+    else if (Unsigned) LoadData = {8'b0, Shifted[7:0]};
+    else               LoadData = {{8{Shifted[7]}}, Shifted[7:0]};
 ```
+<!-- code: end -->
 
 In HIPV, the handshake of the Memory stage is given in Exercise 4. It shows how a memory
 instruction holds the stage: `MemOpM` marks a load or store, and the stage is valid and
 ready only when it is not a memory instruction or the access is done (`DoneM`). From
 [`rtl/core/lsu/lsu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/lsu/lsu.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/lsu/lsu.sv:59:61
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/lsu/lsu.sv:59:61}}
+  assign MemOpM = MemWriteM | (ResultSrcM == RESULT_MEM);
+  assign ValidM = ValidMReg & (~MemOpM | DoneM);
+  assign ReadyM = ~ValidMReg | ((~MemOpM | DoneM) & ReadyW);
 ```
+<!-- code: end -->
 
 And Writeback, from
 [`rtl/core/wbu/wbu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/wbu/wbu.sv),
 has nobody to wait for:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/wbu/wbu.sv:35:35
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/wbu/wbu.sv:35:35}}
+  assign ReadyW = 1'b1;
 ```
+<!-- code: end -->
 
 ## In HIPV
 

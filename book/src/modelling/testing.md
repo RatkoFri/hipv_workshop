@@ -96,9 +96,29 @@ a Python **model** of the blinds (`up`) to know what to expect.
 Here the model becomes Python, not SystemVerilog. The test is from
 [`book/examples/blinds`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/blinds):
 
+<!-- code: begin
+fence ```python
+inc ../../examples/blinds/test_blinds_fsm.py:9:23
+fence ```
+-->
 ```python
-{{#include ../../examples/blinds/test_blinds_fsm.py:9:23}}
+@cocotb.test()
+async def test_presses(dut):
+    """Each press alternates Push and Pull, in the cycle of the press."""
+    dut.Button.value = 0
+    await start_clock_and_reset(dut)
+    up = True
+    for cycle, button in enumerate([0, 1, 0, 0, 1, 1, 0, 1, 0]):
+        dut.Button.value = button
+        await settle()
+        where = f"cycle {cycle}, blinds {'up' if up else 'down'}, Button={button}"
+        check(STEP, f"Push in {where}", read(dut.Push), int(button and up))
+        check(STEP, f"Pull in {where}", read(dut.Pull), int(button and not up))
+        if button:
+            up = not up
+        await next_cycle(dut)
 ```
+<!-- code: end -->
 
 Read it line by line:
 
@@ -112,9 +132,20 @@ Read it line by line:
 The helper `check` builds the failure message. It is shared by all exercises, from
 [`common/tbutil.py`](https://github.com/RatkoFri/riscv-hipv-exercises/blob/main/common/tbutil.py):
 
+<!-- code: begin
+fence ```python
+inc ../../../common/tbutil.py:40:45
+fence ```
+-->
 ```python
-{{#include ../../../common/tbutil.py:40:45}}
+def check(step, what, actual, expected, as_hex=False):
+    """Assert actual == expected with a message that points to the README step."""
+    assert actual == expected, (
+        f"{label(step)}: {what}: expected {fmt(expected, as_hex)}, "
+        f"got {fmt(actual, as_hex)}"
+    )
 ```
+<!-- code: end -->
 
 `read` converts a signal to an integer and stops with a clear message if the signal is
 `X` or `Z`, which usually means that an output is not driven at all.

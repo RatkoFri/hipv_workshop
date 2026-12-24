@@ -86,9 +86,24 @@ All excerpts come from
 can always grant. `ObiRvalid` is the accepted request delayed by one flip-flop. Two
 more flip-flops keep the write flag and the register index for the response phase.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/periph/gpio.sv:51:60
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/periph/gpio.sv:51:60}}
+  assign ObiGnt = 1'b1;
+  assign Accept = ObiReq & ObiGnt;
+
+  // the response follows the accepted request one cycle later
+  flopenr #(1) validreg(.clk(clk), .reset(reset), .en(1'b1),
+                        .D(Accept), .Q(ObiRvalid));
+  flopenr #(1) wereg(.clk(clk), .reset(reset), .en(Accept),
+                     .D(ObiWe), .Q(WeQ));
+  flopenr #(5) addrreg(.clk(clk), .reset(reset), .en(Accept),
+                       .D(ObiAddr[6:2]), .Q(AddrQ));
 ```
+<!-- code: end -->
 
 The register index is `ObiAddr[6:2]`: bits 1:0 are the byte inside a word, and the
 crossbar has already decoded bits 31:12.
@@ -97,25 +112,60 @@ crossbar has already decoded bits 31:12.
 accepted, it is a write, and the index matches. The enable goes to an ordinary
 `flopenr`.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/periph/gpio.sv:65:70
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/periph/gpio.sv:65:70}}
+  assign ByteMask = {{8{ObiBe[3]}}, {8{ObiBe[2]}}, {8{ObiBe[1]}}, {8{ObiBe[0]}}};
+  assign WrGpo    = Accept & ObiWe & (ObiAddr[6:2] == GPO);
+
+  flopenr #(NUM_OUT) gporeg(.clk(clk), .reset(reset), .en(WrGpo),
+                            .D(ObiWdata[NUM_OUT-1:0] & ByteMask[NUM_OUT-1:0]),
+                            .Q(GpioOut));
 ```
+<!-- code: end -->
 
 **The read multiplexer: a `case` on the stored index.** It outputs 0 except in a read
 response.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/periph/gpio.sv:79:87
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/periph/gpio.sv:79:87}}
+  always_comb begin
+    ObiRdata = '0;
+    if (ObiRvalid & ~WeQ)
+      case (AddrQ)
+        GPO:     ObiRdata = 32'(GpioOut);
+        GPI:     ObiRdata = 32'(GpioInQ);
+        default: ObiRdata = '0;
+      endcase
+  end
 ```
+<!-- code: end -->
 
 These three parts are the same in every HIPV peripheral. What differs is the function.
 The timer at `0x2000_1000` adds a 64-bit counter and a comparator behind the same
 interface. From
 [`rtl/periph/timer.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/periph/timer.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/periph/timer.sv:90:94
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/periph/timer.sv:90:94}}
+  // Conf[0] enables counting, Conf[1] holds the counter in reset
+  counter #(64) cnt(.clk(clk), .reset(reset | Conf[1]), .en(Conf[0]),
+                    .Count(Count));
+
+  assign Overflow = (Count >= {CmpHi, CmpLo});
 ```
+<!-- code: end -->
 
 The registers feed the function directly: bit 0 of `Conf` is the counter's enable,
 bit 1 its clear, and the two compare registers form one 64-bit operand. `Count` goes

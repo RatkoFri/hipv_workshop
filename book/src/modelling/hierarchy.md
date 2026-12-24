@@ -113,21 +113,58 @@ lost, doubled or changed.
 whenever the stage is ready, so a bubble also moves in. The data register is a `flopenr`
 with the enable `En`:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/pipe3/pipestage.sv:skeleton
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/pipe3/pipestage.sv:skeleton}}
+  assign ReadyOut = ~ValidReg | ReadyIn;   // empty, or my item leaves now
+  assign En       = ValidIn & ReadyOut;    // a transfer into this stage
+
+  always_ff @(posedge clk)                 // the valid bit travels with the data
+    if (reset)         ValidReg <= 1'b0;
+    else if (ReadyOut) ValidReg <= ValidIn;
+
+  flopenr #(WIDTH) datareg(.clk(clk), .reset(reset), .en(En), .D(DataIn), .Q(DataOut));
+
+  assign ValidOut = ValidReg;
 ```
+<!-- code: end -->
 
 **The block diagram** becomes signal declarations, one per arrow between two boxes:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/pipe3/pipe3.sv:wires
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/pipe3/pipe3.sv:wires}}
+  // between stage 0 and 1, and between stage 1 and 2
+  logic             Valid01, Ready01, Valid12, Ready12;
+  logic [WIDTH-1:0] Data01, Data12;
 ```
+<!-- code: end -->
 
 and one instance per box, each with the same parameter and named connections:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/pipe3/pipe3.sv:instances
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/pipe3/pipe3.sv:instances}}
+  pipestage #(WIDTH) s0(.clk(clk), .reset(reset),
+                        .ValidIn(ValidIn), .ReadyOut(ReadyOut), .DataIn(DataIn),
+                        .ValidOut(Valid01), .ReadyIn(Ready01), .DataOut(Data01));
+  pipestage #(WIDTH) s1(.clk(clk), .reset(reset),
+                        .ValidIn(Valid01), .ReadyOut(Ready01), .DataIn(Data01),
+                        .ValidOut(Valid12), .ReadyIn(Ready12), .DataOut(Data12));
+  pipestage #(WIDTH) s2(.clk(clk), .reset(reset),
+                        .ValidIn(Valid12), .ReadyOut(Ready12), .DataIn(Data12),
+                        .ValidOut(ValidOut), .ReadyIn(ReadyIn), .DataOut(DataOut));
 ```
+<!-- code: end -->
 
 Read each instance as a sentence: stage `s1` takes its input from `Valid01` and `Data01`,
 answers on `Ready01`, and sends to stage `s2` on `Valid12` and `Data12`.
@@ -135,9 +172,23 @@ answers on `Ready01`, and sends to stage `s2` on `Valid12` and `Data12`.
 In HIPV, every stage from Decode on has the same three lines. This is Decode, from
 [`rtl/core/idu/idu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/idu/idu.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/idu/idu.sv:45:53
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/idu/idu.sv:45:53}}
+  assign ReadyD = ~ValidDReg | ReadyE;
+  assign EnFD   = ValidF & ReadyD;
+  assign ValidD = ValidDReg & ~PCSrcE;
+
+  // F/D valid bit; a flush clears it through ValidF (gated by PCSrcE in
+  // ifuctrl), since PCSrcE implies ReadyE and therefore ReadyD
+  always_ff @(posedge clk)
+    if (reset) ValidDReg <= 1'b0;
+    else if (ReadyD) ValidDReg <= ValidF;
 ```
+<!-- code: end -->
 
 ## In HIPV
 

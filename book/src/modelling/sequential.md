@@ -98,23 +98,58 @@ which has its own test.
 **The states** become an enumerated type, so the waveform shows names instead of bits.
 The **state register** is an `always_ff` with a synchronous reset to the start state:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/blinds/blinds_fsm.sv:state
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/blinds/blinds_fsm.sv:state}}
+  typedef enum logic {UP, DOWN} statetype;
+
+  statetype State, NextState;
+
+  // state register
+  always_ff @(posedge clk)
+    if (reset) State <= UP;
+    else       State <= NextState;
 ```
+<!-- code: end -->
 
 **The arrows** become the next-state logic. It starts with the default "stay", which
 covers every self-loop and prevents a latch. Then there is one `case` item per state and
 one `if` per arrow that leaves it:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/blinds/blinds_fsm.sv:next
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/blinds/blinds_fsm.sv:next}}
+  // next-state logic
+  always_comb begin
+    NextState = State;                     // default: stay
+    case (State)
+      UP:      if (Button) NextState = DOWN;
+      DOWN:    if (Button) NextState = UP;
+      default: NextState = UP;
+    endcase
+  end
 ```
+<!-- code: end -->
 
 **The outputs** are Mealy, so each one combines the state with the input:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/blinds/blinds_fsm.sv:outputs
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/blinds/blinds_fsm.sv:outputs}}
+  // output logic (Mealy: depends on the state and the input)
+  assign Push = (State == UP) & Button;
+  assign Pull = (State == DOWN) & Button;
 ```
+<!-- code: end -->
 
 ![The blinds controller in simulation](../figures/blinds_mealy.svg)
 
@@ -124,9 +159,24 @@ changes at the next edge.*
 In HIPV, the register is the generic block `flopenr`, from
 [`rtl/generic/flopenr.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/generic/flopenr.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/generic/flopenr.sv:9:18
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/generic/flopenr.sv:9:18}}
+module flopenr #(parameter WIDTH = 8) (
+  input  logic             clk, reset, en,
+  input  logic [WIDTH-1:0] D,
+  output logic [WIDTH-1:0] Q);
+
+  always_ff @(posedge clk)
+    if (reset) Q <= '0;
+    else if (en) Q <= D;
+
+endmodule
 ```
+<!-- code: end -->
 
 ## In HIPV
 

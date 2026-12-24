@@ -108,37 +108,79 @@ which has its own tests.
 **The comparisons** are written once each, as named signals. The signed one converts
 both operands:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/minmax/minmax8.sv:compare
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/minmax/minmax8.sv:compare}}
+  logic LessS, LessU;
+
+  assign LessS = $signed(A) < $signed(B);  // both operands signed
+  assign LessU = A < B;                    // logic [7:0] is unsigned
 ```
+<!-- code: end -->
 
 **The selection** is a `case` on the operation, with a `default`:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/minmax/minmax8.sv:select
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/minmax/minmax8.sv:select}}
+  always_comb
+    case (Op)
+      2'b00:   Y = LessS ? A : B;   // signed min
+      2'b01:   Y = LessS ? B : A;   // signed max
+      2'b10:   Y = LessU ? A : B;   // unsigned min
+      default: Y = LessU ? B : A;   // unsigned max
+    endcase
 ```
+<!-- code: end -->
 
 **The block diagram** becomes three instances. Each instance has a name (`srcamux`), the
 width as a parameter, and named port connections, so the order of the ports does not
 matter and a missing connection is easy to spot:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/minmax/addrgen.sv:datapath
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/minmax/addrgen.sv:datapath}}
+  mux2  #(16) srcamux(.D0(Base), .D1(PC), .S(UsePC), .Y(SrcA));
+  mux2  #(16) srcbmux(.D0(Index), .D1(Off), .S(UseOff), .Y(SrcB));
+  adder #(16) addradd(.A(SrcA), .B(SrcB), .Y(Addr));
 ```
+<!-- code: end -->
 
 **The event** is qualified with valid and ready:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/minmax/addrgen.sv:fire
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/minmax/addrgen.sv:fire}}
+  assign Fire = Valid & Ready & Hit;
 ```
+<!-- code: end -->
 
 In HIPV, the forwarding multiplexers in front of the operand selection are given in
 Exercise 3. They are the same pattern, with a `mux3`. From
 [`rtl/core/ieu/ieu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/ieu/ieu.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/ieu/ieu.sv:90:91
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/ieu/ieu.sv:90:91}}
+  mux3 #(32) fwdamux(.D0(RD1E), .D1(ResultW), .D2(ForwardDataM), .S(ForwardAE), .Y(FwdAE));
+  mux3 #(32) fwdbmux(.D0(RD2E), .D1(ResultW), .D2(ForwardDataM), .S(ForwardBE), .Y(WriteDataE));
 ```
+<!-- code: end -->
 
 ## In HIPV
 

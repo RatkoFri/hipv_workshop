@@ -138,40 +138,103 @@ which has its own test.
 only memory in the FSM. On reset it loads the start state, synchronously, like every
 register in HIPV.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/obiwriter/obiwriter.sv:state
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/obiwriter/obiwriter.sv:state}}
+  typedef enum logic [1:0] {IDLE, ADDR, RESP} statetype;
+
+  statetype State, NextState;
+  logic     LoadEn;
+
+  // state register
+  always_ff @(posedge clk)
+    if (reset) State <= IDLE;
+    else       State <= NextState;
 ```
+<!-- code: end -->
 
 **The arrows** become the **next-state logic**, one `always_comb` block. It starts with a
 default, "stay where you are", so every path through the block assigns `NextState`. Without
 the default, a path that assigns nothing would need memory, and the tool would build a
 latch. Then there is one `case` item per state and one `if` per arrow.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/obiwriter/obiwriter.sv:next
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/obiwriter/obiwriter.sv:next}}
+  // next-state logic
+  always_comb begin
+    NextState = State;  // default: hold
+    case (State)
+      IDLE:    if (Start)     NextState = ADDR;
+      ADDR:    if (ObiGnt)    NextState = RESP;
+      RESP:    if (ObiRvalid) NextState = IDLE;
+      default: NextState = IDLE;
+    endcase
+  end
 ```
+<!-- code: end -->
 
 **The output table** becomes one assignment per output. A Moore output compares only the
 state; a Mealy output also uses an input.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/obiwriter/obiwriter.sv:outputs
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/obiwriter/obiwriter.sv:outputs}}
+  // outputs
+  assign ObiReq = (State == ADDR);            // Moore: state only
+  assign Busy   = (State != IDLE);            // Moore
+  assign LoadEn = (State == IDLE) & Start;    // Mealy: state and input
 ```
+<!-- code: end -->
 
 **The datapath** is built structurally from the generic blocks in `hipv/rtl/generic`,
 here two `flopenr` registers with an enable. The controller steers them through `LoadEn`.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/obiwriter/obiwriter.sv:datapath
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/obiwriter/obiwriter.sv:datapath}}
+  // datapath: address and data registers, loaded when a write starts
+  flopenr #(32) addrreg(.clk(clk), .reset(reset), .en(LoadEn), .D(Addr), .Q(ObiAddr));
+  flopenr #(32) datareg(.clk(clk), .reset(reset), .en(LoadEn), .D(Data), .Q(ObiWdata));
+
+  assign ObiWe = 1'b1;    // this master only writes
+  assign ObiBe = 4'hF;    // always a whole word
 ```
+<!-- code: end -->
 
 In Exercise 1 the first part is already written for you. This is the start of the fetch
 controller, from
 [`rtl/core/ifu/ifuctrl.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/ifu/ifuctrl.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/ifu/ifuctrl.sv:22:30
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/ifu/ifuctrl.sv:22:30}}
+
+module ifuctrl (input  logic clk, reset,
+                input  logic ObiGntF, ObiRvalidF, // From OBI memory
+                input  logic ReadyD, PCSrcE,  // From Decode and Execute
+                output logic ObiReqF, PCEnF, InstrEnF, ValidF);
+
+  typedef enum logic [1:0] {REQUEST, WAIT_RESP, DONE} statetype;
+
+  statetype State, NextState;
 ```
+<!-- code: end -->
 
 ## In HIPV
 

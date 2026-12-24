@@ -78,11 +78,26 @@ depend on the board.
 written: an array, written and read in a clocked block, with a registered output. From
 [`rtl/mem/sync_dual_port_RAM.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/mem/sync_dual_port_RAM.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/mem/sync_dual_port_RAM.sv:35:40
+txt ...
+inc ../../../hipv/rtl/mem/sync_dual_port_RAM.sv:52:54
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/mem/sync_dual_port_RAM.sv:35:40}}
+    always_ff @(posedge clock) begin
+        if (we_a) begin
+            mem[addr_a] <= datain_a;
+        end
+        data_a <= mem[addr_a];
+    end
 ...
-{{#include ../../../hipv/rtl/mem/sync_dual_port_RAM.sv:52:54}}
+    initial begin
+        if (INIT_FILE != "") $readmemh(INIT_FILE, mem);
+    end
 ```
+<!-- code: end -->
 
 Port B has the same block. The `initial` block with `$readmemh` is not hardware: the
 simulator executes it at time 0, and synthesis turns it into the initial contents of
@@ -96,20 +111,48 @@ holds reset for 15 cycles after configuration, so the SoC starts even if the but
 never pressed. From
 [`fpga/anvil/top.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/fpga/anvil/top.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/fpga/anvil/top.sv:78:88
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/fpga/anvil/top.sv:78:88}}
+  always_ff @(posedge SocClk) begin
+    ResetSyncQ <= ~cpu_resetn | ~Locked;   // button pressed or clock not stable
+    ResetSync  <= ResetSyncQ;
+  end
+
+  always_ff @(posedge SocClk)
+    if (~Locked)               PorCount <= 4'd0;
+    else if (PorCount != 4'hF) PorCount <= PorCount + 4'd1;
+
+  assign PorReset = (PorCount != 4'hF);
+  assign SocReset = ResetSync | PorReset;
 ```
+<!-- code: end -->
 
 **Pins and the clock period** are in the XDC file. From
 [`fpga/anvil/Nexys-A7-100T-Master.xdc`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/fpga/anvil/Nexys-A7-100T-Master.xdc):
 
+<!-- code: begin
+fence ```text
+inc ../../../hipv/fpga/anvil/Nexys-A7-100T-Master.xdc:12:14
+txt ...
+inc ../../../hipv/fpga/anvil/Nexys-A7-100T-Master.xdc:48
+txt ...
+inc ../../../hipv/fpga/anvil/Nexys-A7-100T-Master.xdc:56
+fence ```
+-->
 ```text
-{{#include ../../../hipv/fpga/anvil/Nexys-A7-100T-Master.xdc:12:14}}
+set_property PACKAGE_PIN E3  [get_ports {clk}]
+set_property IOSTANDARD LVCMOS33 [get_ports {clk}]
+create_clock -period 10.00 -name sys_clk [get_ports {clk}]
 ...
-{{#include ../../../hipv/fpga/anvil/Nexys-A7-100T-Master.xdc:48}}
+set_property PACKAGE_PIN H17 [get_ports {led[0]}]
 ...
-{{#include ../../../hipv/fpga/anvil/Nexys-A7-100T-Master.xdc:56}}
+set_property IOSTANDARD LVCMOS33 [get_ports {led[0]}]
 ```
+<!-- code: end -->
 
 A new output of `top` needs both lines, the package pin and the I/O standard.
 Without them it does not reach the LED you meant.

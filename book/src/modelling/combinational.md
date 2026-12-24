@@ -116,24 +116,71 @@ which has its own test.
 covers `Blank`, and the `default` item covers any value the table forgot. Here no value
 is missing, but the habit costs nothing.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/sevenseg/sevenseg.sv:table
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/sevenseg/sevenseg.sv:table}}
+  always_comb begin
+    Seg = 7'b0000000;                // default: all off
+    if (!Blank)
+      case (Digit)
+        4'h0: Seg = 7'b0111111;
+        4'h1: Seg = 7'b0000110;
+        4'h2: Seg = 7'b1011011;
+        4'h3: Seg = 7'b1001111;
+        4'h4: Seg = 7'b1100110;
+        4'h5: Seg = 7'b1101101;
+        4'h6: Seg = 7'b1111101;
+        4'h7: Seg = 7'b0000111;
+        4'h8: Seg = 7'b1111111;
+        4'h9: Seg = 7'b1101111;
+        4'hA: Seg = 7'b1110111;
+        4'hB: Seg = 7'b1111100;
+        4'hC: Seg = 7'b0111001;
+        4'hD: Seg = 7'b1011110;
+        4'hE: Seg = 7'b1111001;
+        4'hF: Seg = 7'b1110001;
+        default: Seg = 7'b0000000;
+      endcase
+  end
 ```
+<!-- code: end -->
 
 **The equation** becomes one `assign`:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/sevenseg/sevenseg.sv:dot
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/sevenseg/sevenseg.sv:dot}}
+  assign Dot = ~Blank & (Digit > 4'd9);
 ```
+<!-- code: end -->
 
 In HIPV, the simplest combinational blocks are the generic ones every stage is built
 from. The two-input multiplexer, from
 [`rtl/generic/mux2.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/generic/mux2.sv),
 is one conditional expression with a width parameter:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/generic/mux2.sv:9:16
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/generic/mux2.sv:9:16}}
+module mux2 #(parameter WIDTH = 8) (
+  input  logic [WIDTH-1:0] D0, D1,
+  input  logic             S,
+  output logic [WIDTH-1:0] Y);
+
+  assign Y = S ? D1 : D0;
+
+endmodule
 ```
+<!-- code: end -->
 
 ## In HIPV
 

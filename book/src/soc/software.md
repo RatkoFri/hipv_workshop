@@ -90,9 +90,34 @@ The reset sequence:
 **The startup code** is the reset sequence, line by line. From
 [`sw/bsp/crt0.S`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/bsp/crt0.S):
 
+<!-- code: begin
+fence ```text
+inc ../../../hipv/sw/bsp/crt0.S:22:41
+fence ```
+-->
 ```text
-{{#include ../../../hipv/sw/bsp/crt0.S:22:41}}
+    /* set up the stack and global pointer */
+    .option push
+    .option norelax
+    la      gp, __global_pointer$
+    .option pop
+    la      sp, __stack_top
+
+    /* zero .bss */
+    la      t0, __bss_start
+    la      t1, __bss_end
+1:  bgeu    t0, t1, 2f
+    sw      zero, 0(t0)
+    addi    t0, t0, 4
+    j       1b
+2:
+
+    /* argc = 0, argv = NULL */
+    li      a0, 0
+    li      a1, 0
+    call    main
 ```
+<!-- code: end -->
 
 The symbols `__stack_top`, `__bss_start` and `__bss_end` come from the linker script.
 
@@ -100,9 +125,22 @@ The symbols `__stack_top`, `__bss_start` and `__bss_end` come from the linker sc
 address. From
 [`sw/link.ld`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/link.ld):
 
+<!-- code: begin
+fence ```text
+inc ../../../hipv/sw/link.ld:69:76
+fence ```
+-->
 ```text
-{{#include ../../../hipv/sw/link.ld:69:76}}
+    .data : ALIGN(4)
+    {
+        __data_start = .;
+        *(.data .data.*)
+        *(.sdata .sdata.*)
+        . = ALIGN(4);
+        __data_end = .;
+    } > DMEM AT > DLOAD
 ```
+<!-- code: end -->
 
 `> DMEM AT > DLOAD` means: the program uses `.data` in the data window, and the image
 holds its initial values at the matching code-window address. Because the windows
@@ -111,13 +149,24 @@ alias, those are the same words, and `crt0` needs no copy loop.
 **Registers** are one macro each. From
 [`sw/bsp/hipv.h`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/bsp/hipv.h):
 
+<!-- code: begin
+fence ```c
+inc ../../../hipv/sw/bsp/hipv.h:13
+txt ...
+inc ../../../hipv/sw/bsp/hipv.h:22
+txt ...
+inc ../../../hipv/sw/bsp/hipv.h:63:64
+fence ```
+-->
 ```c
-{{#include ../../../hipv/sw/bsp/hipv.h:13}}
+#define REG32(addr) (*(volatile uint32_t *)(addr))
 ...
-{{#include ../../../hipv/sw/bsp/hipv.h:22}}
+#define GPIO_BASE   0x20002000u
 ...
-{{#include ../../../hipv/sw/bsp/hipv.h:63:64}}
+#define GPIO_OUT  REG32(GPIO_BASE + 0x00)  /* drives the pins, reads back */
+#define GPIO_IN   REG32(GPIO_BASE + 0x04)  /* registered input pins */
 ```
+<!-- code: end -->
 
 `GPIO_OUT = 0xA5;` compiles to three instructions (RV32I GCC, `-Os`):
 
@@ -144,9 +193,20 @@ is turned on.
 empty. From
 [`sw/bsp/bsp.c`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/sw/bsp/bsp.c):
 
+<!-- code: begin
+fence ```c
+inc ../../../hipv/sw/bsp/bsp.c:21:26
+fence ```
+-->
 ```c
-{{#include ../../../hipv/sw/bsp/bsp.c:21:26}}
+void uart_putc(char c)
+{
+    while (!(UART_STATUS & UART_STATUS_TX_EMPTY))
+        ;                       /* wait for the transmit buffer */
+    UART_TX = (uint8_t)c;
+}
 ```
+<!-- code: end -->
 
 ## In HIPV
 

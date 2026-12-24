@@ -111,35 +111,86 @@ which has its own tests.
 one vector, `Controls`, so that each row is a single concatenation. A comment above the
 `case` names the columns, so the code reads like the table. The don't-cares became 0.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/k16/k16dec.sv:table
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/k16/k16dec.sv:table}}
+  assign {RegWrite, ImmSel, SrcB, MemWrite, ResultSel} = Controls;
+
+  //                         RegWr ImmSel SrcB  MemWr Result
+  always_comb
+    case (Op)
+      4'b0000: Controls = {1'b1, 1'b0, 1'b0, 1'b0, 1'b0};  // add
+      4'b0001: Controls = {1'b1, 1'b0, 1'b1, 1'b0, 1'b0};  // addi
+      4'b0010: Controls = {1'b1, 1'b0, 1'b1, 1'b0, 1'b1};  // ld
+      4'b0011: Controls = {1'b0, 1'b1, 1'b1, 1'b1, 1'b0};  // st
+      default: Controls = 5'b0;                            // nop
+    endcase
 ```
+<!-- code: end -->
 
 **The immediate** becomes one concatenation per format. Count the bits: 8 + 8 and
 12 + 4 both give 16.
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/k16/k16imm.sv:extend
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/k16/k16imm.sv:extend}}
+  always_comb
+    case (ImmSel)
+      1'b0:    ImmExt = {{8{Instr[7]}}, Instr[7:0]};     // I: 8 bits
+      default: ImmExt = {{12{Instr[11]}}, Instr[11:8]};  // S: 4 bits
+    endcase
 ```
+<!-- code: end -->
 
 **The memory** is an array of 16 entries of 8 bits:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/k16/scratchpad.sv:array
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/k16/scratchpad.sv:array}}
+  logic [7:0] Mem[15:0];   // 16 entries of 8 bits
 ```
+<!-- code: end -->
 
 The write port is a register with an enable, and the read port is an indexed read:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/k16/scratchpad.sv:ports
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/k16/scratchpad.sv:ports}}
+  always_ff @(posedge clk)
+    if (We) Mem[WAddr] <= WData;
+
+  assign RData = Mem[RAddr];
 ```
+<!-- code: end -->
 
 In HIPV, the instruction fields need no logic at all. They are wires, from
 [`rtl/core/idu/idu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/idu/idu.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/idu/idu.sv:60:64
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/idu/idu.sv:60:64}}
+  // instruction fields
+  assign Rs1D    = InstrD[19:15];
+  assign Rs2D    = InstrD[24:20];
+  assign RdD     = InstrD[11:7];
+  assign Funct3D = InstrD[14:12];
 ```
+<!-- code: end -->
 
 ## In HIPV
 

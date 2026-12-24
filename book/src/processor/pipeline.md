@@ -112,9 +112,30 @@ Each stage becomes one module, and the top level `hipv_core` only connects them.
 nothing but a clock, a reset and the two OBI master ports. From
 [`rtl/core/hipv_core.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/hipv_core.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/hipv_core.sv:13:28
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/hipv_core.sv:13:28}}
+module hipv_core (input  logic        clk, reset,
+                  // OBI instruction port
+                  output logic        ObiIReq,
+                  input  logic        ObiIGnt,
+                  output logic [31:0] ObiIAddr,
+                  input  logic        ObiIRvalid,
+                  input  logic [31:0] ObiIRdata,
+                  // OBI data port
+                  output logic        ObiDReq,
+                  input  logic        ObiDGnt,
+                  output logic [31:0] ObiDAddr,
+                  output logic        ObiDWe,
+                  output logic [3:0]  ObiDBe,
+                  output logic [31:0] ObiDWdata,
+                  input  logic        ObiDRvalid,
+                  input  logic [31:0] ObiDRdata);
 ```
+<!-- code: end -->
 
 Signal names carry the stage that drives them as a suffix: `PCF` is the PC in Fetch,
 `RdW` the destination register in Writeback, `ReadyM` the ready signal of Memory. The

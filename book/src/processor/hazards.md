@@ -99,16 +99,34 @@ which has its own test.
 **Qualification** comes first, as a named signal. Each source is active when it is
 pending, enabled, and interrupts are on:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/irqsel/irqsel.sv:qualify
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/irqsel/irqsel.sv:qualify}}
+  logic [3:1] Active;
+
+  assign Active = Pending & Enable & {3{GlobalEn}};
 ```
+<!-- code: end -->
 
 **Priority** is the order of the chain. The highest priority is tested first; the final
 `else` is the default, so `Sel` is assigned on every path and no latch appears:
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../examples/irqsel/irqsel.sv:priority
+fence ```
+-->
 ```systemverilog
-{{#include ../../examples/irqsel/irqsel.sv:priority}}
+  always_comb
+    if (Active[1])      Sel = 2'd1;   // highest priority first
+    else if (Active[2]) Sel = 2'd2;
+    else if (Active[3]) Sel = 2'd3;
+    else                Sel = 2'd0;   // default: none
 ```
+<!-- code: end -->
 
 ## In HIPV
 
@@ -129,9 +147,19 @@ Execute holds an instruction (`HoldE`), its operand registers are reloaded with 
 forwarded values. From
 [`rtl/core/ieu/ieu.sv`](https://github.com/RatkoFri/HIPV-SoC/blob/7147724b7a18f3a26dc5e1b4d59c1636aedd83a9/rtl/core/ieu/ieu.sv):
 
+<!-- code: begin
+fence ```systemverilog
+inc ../../../hipv/rtl/core/ieu/ieu.sv:72:76
+fence ```
+-->
 ```systemverilog
-{{#include ../../../hipv/rtl/core/ieu/ieu.sv:72:76}}
+  assign HoldE = ValidEReg & ~ReadyM;
+  mux2 #(32) rd1mux(.D0(FwdAE), .D1(RD1D), .S(EnDE), .Y(RD1NextE));
+  mux2 #(32) rd2mux(.D0(WriteDataE), .D1(RD2D), .S(EnDE), .Y(RD2NextE));
+  flopenr #(32) rd1reg(.clk(clk), .reset(reset), .en(EnDE | HoldE), .D(RD1NextE), .Q(RD1E));
+  flopenr #(32) rd2reg(.clk(clk), .reset(reset), .en(EnDE | HoldE), .D(RD2NextE), .Q(RD2E));
 ```
+<!-- code: end -->
 
 ![The refresh loop for operand A](../figures/holde.svg)
 
