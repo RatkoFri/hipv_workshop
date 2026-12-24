@@ -21,5 +21,6 @@ build/
 *.map
 *.lst
 
-# local instructions for Claude Code, not published
+# local planning files, not published
 CLAUDE.md
+PLAN_STATUS.md

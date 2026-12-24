@@ -1,4 +1,4 @@
-"""Instructor check for the whole repository (see CLAUDE.md, section 8).
+"""Instructor check for the whole repository.
 
 For every exercise folder NN-name/ with a Makefile:
 

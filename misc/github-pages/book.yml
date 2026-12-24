@@ -3,7 +3,7 @@
 # NOT ENABLED. To enable it:
 #   1. copy this file to .github/workflows/book.yml;
 #   2. in the repository settings, Pages -> Source: "GitHub Actions".
-# Publishing makes the book public: decide the licence first (see PLAN_STATUS.md).
+# Publishing makes the book public under CC BY 4.0 (see LICENSE-docs).
 #
 # The versions are pinned: mdbook-mermaid 0.17.1 is built against mdBook 0.5.0 and
 # warns with newer mdBook versions, which scripts/check_all.sh counts as a failure.
