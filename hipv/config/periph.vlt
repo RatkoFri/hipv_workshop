@@ -1,0 +1,5 @@
+`verilator_config
+// uart_system.sv comes from the author's standalone obi_uart repository.
+// Its coding style predates the project standard, so lint warnings for
+// this file are waived and -Wall stays meaningful for the rest of the tree.
+lint_off -file "*/rtl/periph/uart_system.sv"

@@ -1,0 +1,22 @@
+# local tools and Python environment
+.venv/
+.tools/
+
+# cocotb / Verilator build output
+sim_build/
+results.xml
+*.vcd
+*.fst
+__pycache__/
+*.pyc
+
+# mdBook output
+book/book/
+
+# software build output
+build/
+*.o
+*.elf
+*.bin
+*.map
+*.lst

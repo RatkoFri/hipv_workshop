@@ -1,0 +1,298 @@
+{
+  "extensionVersion": "1.6.0",
+  "fileName": "/Users/ratko.pilipovic/Documents/Repositories/HIPV-SoC/tb/unit/ifu/dump.vcd",
+  "markerTime": 40000,
+  "altMarkerTime": null,
+  "displayTimeUnit": "ps",
+  "selectedSignal": {
+    "name": "ifu.InstrEnF",
+    "msb": -1,
+    "lsb": -1
+  },
+  "zoomRatio": 0.013313013435253887,
+  "scrollLeft": 0,
+  "defaultPixelTime": 1000000,
+  "displayedSignals": [
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 14,
+      "name": "ifu.clk",
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "clk",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 15,
+      "name": "ifu.reset",
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "reset",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "signal-group",
+      "groupName": "Pipeline HS",
+      "collapseState": 2,
+      "children": [
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 16,
+          "name": "ifu.ReadyD",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "ReadyD",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 17,
+          "name": "ifu.ValidF",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "ValidF",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 18,
+          "name": "ifu.PCSrcE",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "PCSrcE",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 19,
+          "name": "ifu.PCTargetE",
+          "numberFormat": "hexadecimal",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "PCTargetE",
+          "renderType": "multiBit",
+          "valueLinkEnable": false
+        }
+      ]
+    },
+    {
+      "dataType": "signal-group",
+      "groupName": "ToDecode",
+      "collapseState": 2,
+      "children": [
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 22,
+          "name": "ifu.PCPlus4F",
+          "numberFormat": "hexadecimal",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "PCPlus4F",
+          "renderType": "multiBit",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 28,
+          "name": "ifu.PCNextF",
+          "numberFormat": "hexadecimal",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "PCNextF",
+          "renderType": "multiBit",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 21,
+          "name": "ifu.PCF",
+          "numberFormat": "hexadecimal",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "PCF",
+          "renderType": "multiBit",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 30,
+          "name": "ifu.InstrEnF",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "InstrEnF",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        }
+      ]
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 20,
+      "name": "ifu.InstrF",
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "InstrF",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "signal-group",
+      "groupName": "OBI",
+      "collapseState": 2,
+      "children": [
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 23,
+          "name": "ifu.ObiReqF",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "ObiReqF",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 26,
+          "name": "ifu.ObiRvalidF",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "ObiRvalidF",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 24,
+          "name": "ifu.ObiGntF",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "ObiGntF",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 26,
+          "name": "ifu.ObiRvalidF",
+          "numberFormat": "binary",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "ObiRvalidF",
+          "renderType": "binary",
+          "valueLinkEnable": false
+        },
+        {
+          "dataType": "netlist-variable",
+          "netlistId": 25,
+          "name": "ifu.ObiAddrF",
+          "numberFormat": "hexadecimal",
+          "colorIndex": 0,
+          "rowHeight": 1,
+          "verticalScale": 1,
+          "nameType": "fullPath",
+          "customName": "ObiAddrF",
+          "renderType": "multiBit",
+          "valueLinkEnable": false
+        }
+      ]
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 41,
+      "name": "ifu.ctrl.State",
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "State",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 43,
+      "name": "ifu.ctrl.DiscardF",
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "DiscardF",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 29,
+      "name": "ifu.PCEnF",
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "PCEnF",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 30,
+      "name": "ifu.InstrEnF",
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "InstrEnF",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    }
+  ]
+}

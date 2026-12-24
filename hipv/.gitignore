@@ -1,0 +1,30 @@
+# cocotb / Verilator build artifacts
+sim_build/
+*.vcd
+*.fst
+results.xml
+__pycache__/
+*.pyc
+*.out
+
+# synthesis / fpga build outputs
+fpga/build/
+syn/build/
+
+# generated artifacts
+build/
+solutions/
+sw/hw1/
+# local Claude Code context, not published
+CLAUDE.md
+06_lab/
+06_lab.zip
+obi_toy.zip
+P07*
+*.o
+*.bin
+*.lst
+*.map
+*.elf
+*.hex
+*.ron
