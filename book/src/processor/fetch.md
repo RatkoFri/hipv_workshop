@@ -131,7 +131,7 @@ command; one cycle later `Addr` and `Data` may already have changed.
 ## From model to SystemVerilog
 
 Each part of the model becomes one block of code. The excerpts come from
-[`book/examples/obiwriter/obiwriter.sv`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/obiwriter),
+[`book/examples/obiwriter/obiwriter.sv`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/obiwriter),
 which has its own test.
 
 **The states** become an enumerated type and a **state register**. The register is the
@@ -270,6 +270,6 @@ Some things are simpler than in a fast processor, on purpose:
 
 ## Now you try
 
-Open [Exercise 1 — Instruction fetch](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/01-fetch).
+Open [Exercise 1 — Instruction fetch](https://github.com/RatkoFri/hipv_workshop/tree/main/01-fetch).
 You draw the state diagram of the fetch controller, write its next-state logic and
 outputs, and build the PC datapath.

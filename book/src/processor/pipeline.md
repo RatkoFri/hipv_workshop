@@ -167,4 +167,4 @@ the full naming convention.
 ## Now you try
 
 Part II builds the core stage by stage, starting with
-[Exercise 1 — Instruction fetch](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/01-fetch).
+[Exercise 1 — Instruction fetch](https://github.com/RatkoFri/hipv_workshop/tree/main/01-fetch).

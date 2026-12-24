@@ -93,7 +93,7 @@ several sources are active, the lowest number wins.
 ## From model to SystemVerilog
 
 The excerpts come from
-[`book/examples/irqsel`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/irqsel),
+[`book/examples/irqsel`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/irqsel),
 which has its own test.
 
 **Qualification** comes first, as a named signal. Each source is active when it is
@@ -195,6 +195,6 @@ targets.
 
 ## Now you try
 
-Open [Exercise 5 — Hazards](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/05-hazards).
+Open [Exercise 5 — Hazards](https://github.com/RatkoFri/hipv_workshop/tree/main/05-hazards).
 You write the hazard unit, run it in the core, and find both forwarding paths in a
 waveform.

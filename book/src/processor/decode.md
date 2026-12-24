@@ -104,7 +104,7 @@ the S format. The extension unit must know the format before it can extend.
 ## From model to SystemVerilog
 
 The excerpts come from
-[`book/examples/k16`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/k16),
+[`book/examples/k16`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/k16),
 which has its own tests.
 
 **The decode table** becomes one `case` item per row. The control signals are packed into
@@ -227,5 +227,5 @@ Some things are simpler than in a full RISC-V core: unknown opcodes, including `
 
 ## Now you try
 
-Open [Exercise 2 — Instruction decode](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/02-decode).
+Open [Exercise 2 — Instruction decode](https://github.com/RatkoFri/hipv_workshop/tree/main/02-decode).
 You fill in the immediate formats and the decode table, and you build the register file.

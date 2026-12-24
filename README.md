@@ -42,7 +42,7 @@ Install the tools **before the workshop**: follow [Setup](book/src/setup.md).
 ## How to use this repository
 
 ```text
-riscv-hipv-exercises/
+hipv_workshop/
 ├── 00-getting-started/   one folder per exercise: README.md, starter files, tests
 ├── 01-fetch/
 ├── ...

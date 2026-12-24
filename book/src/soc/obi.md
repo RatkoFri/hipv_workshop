@@ -228,7 +228,7 @@ does not change. That is Exercise 8.
 
 ## Now you try
 
-[Exercise 7 — A PWM peripheral](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/07-pwm)
+[Exercise 7 — A PWM peripheral](https://github.com/RatkoFri/hipv_workshop/tree/main/07-pwm)
 starts with tracing one write and one read through `gpio.sv`. In
-[Exercise 8 — SoC integration](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/08-soc-integration)
+[Exercise 8 — SoC integration](https://github.com/RatkoFri/hipv_workshop/tree/main/08-soc-integration)
 you give the PWM its region in the address map.

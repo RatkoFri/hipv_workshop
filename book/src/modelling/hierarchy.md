@@ -105,7 +105,7 @@ instances needs a name; here the names say which stages they connect, as in `Val
 ## From model to SystemVerilog
 
 The excerpts come from
-[`book/examples/pipe3`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/pipe3),
+[`book/examples/pipe3`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/pipe3),
 whose test runs 1000 cycles with random `valid` and `ready` and checks that no item is
 lost, doubled or changed.
 
@@ -225,6 +225,6 @@ grouped by stage boundary (F/D, D/E, E/M, M/W), and instantiates `ifu`, `idu`, `
 ## Now you try
 
 The handshake appears first in
-[Exercise 1 — Instruction fetch](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/01-fetch),
+[Exercise 1 — Instruction fetch](https://github.com/RatkoFri/hipv_workshop/tree/main/01-fetch),
 and the hierarchy in
-[Exercise 6 — The core](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/06-core).
+[Exercise 6 — The core](https://github.com/RatkoFri/hipv_workshop/tree/main/06-core).

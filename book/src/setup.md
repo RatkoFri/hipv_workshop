@@ -17,8 +17,8 @@ You need:
 Get the exercises:
 
 ```sh
-git clone https://github.com/RatkoFri/riscv-hipv-exercises.git
-cd riscv-hipv-exercises
+git clone https://github.com/RatkoFri/hipv_workshop.git
+cd hipv_workshop
 ```
 
 Then choose **one** of the two routes.

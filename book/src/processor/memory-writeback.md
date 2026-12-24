@@ -88,7 +88,7 @@ The offset is the low address bit.
 ## From model to SystemVerilog
 
 The excerpts come from
-[`book/examples/lanes16`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/lanes16),
+[`book/examples/lanes16`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/lanes16),
 which has its own test.
 
 **The store side** is two assignments. A shift by `{Addr0, 3'b000}` shifts by 0 or 8 bits:
@@ -190,6 +190,6 @@ fence ```
 
 ## Now you try
 
-Open [Exercise 4 — Memory access and writeback](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/04-memory-writeback).
+Open [Exercise 4 — Memory access and writeback](https://github.com/RatkoFri/hipv_workshop/tree/main/04-memory-writeback).
 You write the LSU controller from its specification, the byte lanes and the load
 extension, and the writeback multiplexer.

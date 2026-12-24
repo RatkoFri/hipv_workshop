@@ -102,7 +102,7 @@ diagram: two `mux2` feeding one `adder`, and an AND gate for `Fire`.
 ## From model to SystemVerilog
 
 The excerpts come from
-[`book/examples/minmax`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/minmax),
+[`book/examples/minmax`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/minmax),
 which has its own tests.
 
 **The comparisons** are written once each, as named signals. The signed one converts
@@ -212,6 +212,6 @@ fence ```
 
 ## Now you try
 
-Open [Exercise 3 — Execute](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/03-execute).
+Open [Exercise 3 — Execute](https://github.com/RatkoFri/hipv_workshop/tree/main/03-execute).
 You write the ALU and the branch comparator, and connect the operand and target logic of
 `ieu`.

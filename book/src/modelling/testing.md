@@ -94,7 +94,7 @@ a Python **model** of the blinds (`up`) to know what to expect.
 ## From model to SystemVerilog
 
 Here the model becomes Python, not SystemVerilog. The test is from
-[`book/examples/blinds`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/blinds):
+[`book/examples/blinds`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/blinds):
 
 <!-- code: begin
 fence ```python
@@ -130,7 +130,7 @@ Read it line by line:
   and updated its state.
 
 The helper `check` builds the failure message. It is shared by all exercises, from
-[`common/tbutil.py`](https://github.com/RatkoFri/riscv-hipv-exercises/blob/main/common/tbutil.py):
+[`common/tbutil.py`](https://github.com/RatkoFri/hipv_workshop/blob/main/common/tbutil.py):
 
 <!-- code: begin
 fence ```python
@@ -177,5 +177,5 @@ def check(step, what, actual, expected, as_hex=False):
 
 ## Now you try
 
-Open [Exercise 0 — Getting started](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/00-getting-started).
+Open [Exercise 0 — Getting started](https://github.com/RatkoFri/hipv_workshop/tree/main/00-getting-started).
 You run your first tests, read their messages, and open a waveform.

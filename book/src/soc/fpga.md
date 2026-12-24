@@ -195,5 +195,5 @@ and the UART pin. Bring-up problems are usually in this plumbing, not in the SoC
 
 ## Now you try
 
-Step 3 of [Exercise 9 — Driver and FPGA](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/09-driver-fpga)
+Step 3 of [Exercise 9 — Driver and FPGA](https://github.com/RatkoFri/hipv_workshop/tree/main/09-driver-fpga)
 builds the bitstream with your PWM and runs the driver on the board.

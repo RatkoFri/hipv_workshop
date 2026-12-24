@@ -109,7 +109,7 @@ single equation, such as `Dot`, maps onto an `assign`.
 ## From model to SystemVerilog
 
 The excerpts come from
-[`book/examples/sevenseg`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/sevenseg),
+[`book/examples/sevenseg`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/sevenseg),
 which has its own test.
 
 **The table** becomes a `case` with one item per row. The default at the top of the block
@@ -205,6 +205,6 @@ endmodule
 ## Now you try
 
 Combinational logic appears first in
-[Exercise 0 — Getting started](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/00-getting-started),
+[Exercise 0 — Getting started](https://github.com/RatkoFri/hipv_workshop/tree/main/00-getting-started),
 and as tables in
-[Exercise 2 — Instruction decode](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/02-decode).
+[Exercise 2 — Instruction decode](https://github.com/RatkoFri/hipv_workshop/tree/main/02-decode).

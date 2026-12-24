@@ -92,7 +92,7 @@ The same model as a **state table**, one row per state and input:
 ## From model to SystemVerilog
 
 The excerpts come from
-[`book/examples/blinds`](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/book/examples/blinds),
+[`book/examples/blinds`](https://github.com/RatkoFri/hipv_workshop/tree/main/book/examples/blinds),
 which has its own test.
 
 **The states** become an enumerated type, so the waveform shows names instead of bits.
@@ -205,5 +205,5 @@ endmodule
 
 ## Now you try
 
-Open [Exercise 0 — Getting started](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/00-getting-started).
+Open [Exercise 0 — Getting started](https://github.com/RatkoFri/hipv_workshop/tree/main/00-getting-started).
 You build a counter, first from a register and an adder, then in behavioural style.

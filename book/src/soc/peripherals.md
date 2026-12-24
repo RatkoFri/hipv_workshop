@@ -217,7 +217,7 @@ counter do when `PERIOD` becomes smaller than the current count?
 
 ## Now you try
 
-In [Exercise 7 — A PWM peripheral](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/07-pwm)
+In [Exercise 7 — A PWM peripheral](https://github.com/RatkoFri/hipv_workshop/tree/main/07-pwm)
 you design the function of the PWM from its specification and write its tests.
-[Exercise 8](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/08-soc-integration)
+[Exercise 8](https://github.com/RatkoFri/hipv_workshop/tree/main/08-soc-integration)
 connects it to the SoC.

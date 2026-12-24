@@ -243,6 +243,6 @@ the data part, instead of overwriting data.
 
 ## Now you try
 
-In [Exercise 9 — Driver and FPGA](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/09-driver-fpga)
+In [Exercise 9 — Driver and FPGA](https://github.com/RatkoFri/hipv_workshop/tree/main/09-driver-fpga)
 you write the register map and the driver of your PWM, test them on the simulated SoC,
 and run them on the board.

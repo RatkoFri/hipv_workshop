@@ -93,7 +93,7 @@ actual values:
 ## Before you start
 
 Install the tools before the workshop: see [Setup](setup.md). Then run
-[Exercise 0](https://github.com/RatkoFri/riscv-hipv-exercises/tree/main/00-getting-started),
+[Exercise 0](https://github.com/RatkoFri/hipv_workshop/tree/main/00-getting-started),
 which checks that everything works and builds a first counter.
 
 ## Credits and license
@@ -106,6 +106,6 @@ tone follow [*Bare-metal RISC-V on the SiFive FE310*](https://bulicp.github.io/r
 by Patricio Bulić.
 
 The text and figures are licensed under
-[CC BY 4.0](https://github.com/RatkoFri/riscv-hipv-exercises/blob/main/LICENSE-docs),
+[CC BY 4.0](https://github.com/RatkoFri/hipv_workshop/blob/main/LICENSE-docs),
 the code under the
-[MIT License](https://github.com/RatkoFri/riscv-hipv-exercises/blob/main/LICENSE).
+[MIT License](https://github.com/RatkoFri/hipv_workshop/blob/main/LICENSE).
